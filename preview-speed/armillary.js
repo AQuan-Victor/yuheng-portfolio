@@ -1,4 +1,4 @@
-(()=>{
+(async()=>{
 const canvas=document.querySelector('#mechanism'),button=document.querySelector('#motion'),T=window.THREE;
 let renderer;
 try{renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'})}
@@ -61,7 +61,9 @@ function surface(){
  c.putImageData(pixels,0,0);
  return [c,e].map(ctx=>{let tex=new T.CanvasTexture(ctx.canvas);tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4;return tex})
 }
+const yieldUI=()=>window.scheduler?.yield?window.scheduler.yield():new Promise(resolve=>setTimeout(resolve,0));
 const [plate,lights]=surface();
+await yieldUI();
 const hull=new T.MeshStandardMaterial({map:plate,bumpMap:plate,bumpScale:.006,roughness:.64,metalness:.47,emissiveMap:lights,emissive:0xffd6b0,emissiveIntensity:5,side:T.DoubleSide});
 
 function facade(color,scale,intensity){
@@ -311,11 +313,17 @@ function build(radius,width,depth,rot,speed,units,detail){
   batch.receiveShadow=batch.castShadow=m!==dot;g.add(batch)
  }
 }
+await yieldUI();
 build(4.15,.125,.048,[.23,.06,-.16],-.009,64,false);
+await yieldUI();
 build(3.58,.24,.125,[.88,-.52,.34],.014,56,true);
+await yieldUI();
 build(2.94,.29,.15,[-.18,1.075,.49],-.013,48,true);
+await yieldUI();
 build(2.29,.15,.078,[-1.27,-.32,-.1],.019,44,true);
+await yieldUI();
 build(1.74,.13,.055,[.74,.28,.3],-.022,36,false);
+await yieldUI();
 build(1.21,.057,.03,[.04,-.74,-.2],.021,28,false);
 // Backlit planetary limb, suspended dust and cold distant stars.
 const farSky=new T.Mesh(new T.PlaneGeometry(48,48),new T.ShaderMaterial({
