@@ -421,7 +421,7 @@ button.onclick=()=>{paused=!paused;label()};
 new IntersectionObserver(([entry])=>visible=entry.isIntersecting).observe(canvas);
 window.addEventListener('resize',()=>{resize();draw()});
 canvas.addEventListener('webglcontextlost',()=>{paused=true;canvas.style.backgroundImage='url(foundry.webp)';button.hidden=true});
-label();draw();requestAnimationFrame(loop);
+label();draw();canvas.style.backgroundImage="none";button.hidden=false;requestAnimationFrame(loop);
 })();
 
 

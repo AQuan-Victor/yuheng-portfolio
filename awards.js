@@ -151,10 +151,18 @@
    const layer=document.createElement('div');
    layer.className='macro '+(image.dataset.layout||'detail');
    layer.dataset.art=art;
-   layer.style.backgroundImage='url("assets/certificates/'+art+'.png")';
+
    layer.setAttribute('aria-hidden','true');
    deck.prepend(layer);
  }
+ const near=new IntersectionObserver(entries=>{
+   if(!entries[0].isIntersecting)return;
+   near.disconnect();
+   for(const layer of deck.querySelectorAll('.macro')){
+     layer.style.backgroundImage='url("assets/certificates/'+layer.dataset.art+'.png")';
+   }
+ },{rootMargin:'500px'});
+ near.observe(deck);
  initRails();
  build();
 })();
