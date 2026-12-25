@@ -1588,9 +1588,9 @@ body:has(#curtain[open]){overflow:hidden}
 <div class="concept">
 <small>SKILL 设计理念　/　与冉合作</small>
 <h3>大学信息差 · 新生手册</h3>
-<p class="question">刚拿到录取通知书，你会想到去查分流成绩怎么算吗？</p>
-<p>新生想知道将来能选什么专业，却未必知道该搜什么。比如这两份手册里，上理用的是「专业分流」，浙大用的是「专业确认」。</p>
-<p>我们把新生容易漏问的问题写进 Skill。给出校名后，Agent 会查找学校官网公开的培养方案和管理规定，把要查的规则、时间节点和原文入口整理成一份手册。</p>
+<p class="question">搜索引擎可以回答你提出的问题。<br>可那些你还不知道应该提出的问题呢？</p>
+<p>刚收到录取通知书时，你或许已经查过学校排名、宿舍和食堂，却未必想到，第一学年的成绩会怎样影响将来的专业选择。即使想到了，该搜哪个词？上理叫「专业分流」，浙大叫「专业确认」。</p>
+<p>给出校名后，Agent 会查找学校公开的培养方案和管理规定，将容易遗漏的问题、关键时间节点和原文入口整理成一份手册。</p>
 </div>
 <div class="guides"><small>输入示例　/　两校成品</small>
 <blockquote>“请为我制作一份上海理工大学的新生手册。”</blockquote>
@@ -1607,7 +1607,7 @@ body:has(#curtain[open]){overflow:hidden}
 <div class="spine-planet-anchor" aria-hidden="true"><div class="planet-sonar-wave"></div></div>
 <div class="block-header"><div class="block-tag">AGENT SYSTEM</div>
 <h2 class="block-title">个人 AI 系统</h2>
-<p class="leadtext">我从 OpenCode 接入 DeepSeek 开始，把资料放在 Obsidian。后来，待处理的视频越来越多，想回头追问其中一条，得先在长对话里翻半天。</p></div>
+<p class="leadtext">起初，没找到用得顺手的助手，我就用 OpenCode 接入 DeepSeek，把 Obsidian 当作知识库，给自己搭了一个。后来，我想一次交给它一批视频，又能随时挑出其中一条接着问，不用在长对话里翻半天。</p></div>
 <div class="collection" id="system"><div class="piece" id="system-0"><figure class="bus-map neuro" aria-label="agent-bus 三级调度架构">
 <figcaption>agent-bus <small>选择节点查看职责</small></figcaption>
 <button class="nt top"><small>01　最高级中枢</small><strong>GPT / Codex</strong></button>
@@ -1665,7 +1665,7 @@ buttons[1].click();
 <div class="bars"><div><span>工具运行或等待</span><b>约 227 分钟</b><i style="width:93.3%"></i></div><div><span>其余时段</span><b>约 16 分钟</b><i style="width:6.7%"></i></div></div>
 <p>工具与模型可能同时工作，不能把剩下的 16 分钟当成模型推理时长，也不能用总时长推算费用。</p></div></div></div><div class="piece" id="analysis-2"><div class="casegrid"><div><small>Warden Doctor　/　规则库快照</small><h3>关闭的 Issue，问题都解决了吗？</h3>
 <p>把规则库中的 GitHub 链接按网址去重，得到 75 条记录。29 条带有关闭标记，其中 3 条因重复关闭，4 条标为不计划处理。其余 22 条仅记录了关闭状态。</p><p>所以我把报告的状态和自己能检查什么分开记录。归纳出的 16 组问题里，7 组已有只读诊断，另外 9 组还在研究。能检查出线索，也不代表故障已经修复。</p>
-</div><div class="caseplot"><h4>状态分布 · 采集时快照</h4><div class="bars"><div><span>历史记录 · 未注明状态</span><b>33</b><i style="width:100.0%"></i></div><div><span>仅标记关闭</span><b>22</b><i style="width:66.66666666666667%"></i></div><div><span>开放中</span><b>12</b><i style="width:36.36363636363637%"></i></div><div><span>不计划处理</span><b>4</b><i style="width:12.121212121212121%"></i></div><div><span>重复报告</span><b>3</b><i style="width:9.090909090909092%"></i></div><div><span>审核中</span><b>1</b><i style="width:3.0303030303030303%"></i></div></div></div></div><details class="deepcharts"><summary>查看 16 组规则的研究进度</summary><div class="rulelist"><div><small>只读诊断</small>谁还在使用这棵进程树？</div><div><small>只读诊断</small>任务消失，还是根本没落库？</div><div><small>只读诊断</small>终端能用，IDE 或远程机启动失败</div><div><small>只读诊断</small>两个 Agent 抢同一个浏览器配置</div><div><small>研究中</small>端口冲突还是守护程序反复拉起？</div><div><small>研究中</small>内存涨在宿主、网关还是页面？</div><div><small>研究中</small>任务结束后还有哪些工作树和快照？</div><div><small>研究中</small>环境创建失败后仍占用沙箱</div><div><small>研究中</small>内存充足却无法再开终端</div><div><small>研究中</small>索引反复扫描还是嵌入服务不可用？</div><div><small>研究中</small>显存已满，第二个模型为什么一直等待？</div><div><small>只读诊断</small>指令重复、环境绑定与模型补偿复核</div><div><small>只读诊断</small>用户手动停用后被自动唤醒</div><div><small>只读诊断</small>切回窗口卡顿，但总 CPU 正常</div><div><small>研究中</small>数据库变大、锁等待与重复实例</div><div><small>研究中</small>空闲时持续占用 CPU</div></div></details></div></div><div class="survey-flow"><h3 class="splitlabel" id="survey">问卷分析流程</h3><p class="leadtext">我独立完成过一次问卷调查，从发布问卷到撰写报告。后来把清洗和统计步骤整理成了一个可复用的 Skill 初版。</p>
+</div><div class="caseplot"><h4>状态分布 · 采集时快照</h4><div class="bars"><div><span>历史记录 · 未注明状态</span><b>33</b><i style="width:100.0%"></i></div><div><span>仅标记关闭</span><b>22</b><i style="width:66.66666666666667%"></i></div><div><span>开放中</span><b>12</b><i style="width:36.36363636363637%"></i></div><div><span>不计划处理</span><b>4</b><i style="width:12.121212121212121%"></i></div><div><span>重复报告</span><b>3</b><i style="width:9.090909090909092%"></i></div><div><span>审核中</span><b>1</b><i style="width:3.0303030303030303%"></i></div></div></div></div><details class="deepcharts"><summary>查看 16 组规则的研究进度</summary><div class="rulelist"><div><small>只读诊断</small>谁还在使用这棵进程树？</div><div><small>只读诊断</small>任务消失，还是根本没落库？</div><div><small>只读诊断</small>终端能用，IDE 或远程机启动失败</div><div><small>只读诊断</small>两个 Agent 抢同一个浏览器配置</div><div><small>研究中</small>端口冲突还是守护程序反复拉起？</div><div><small>研究中</small>内存涨在宿主、网关还是页面？</div><div><small>研究中</small>任务结束后还有哪些工作树和快照？</div><div><small>研究中</small>环境创建失败后仍占用沙箱</div><div><small>研究中</small>内存充足却无法再开终端</div><div><small>研究中</small>索引反复扫描还是嵌入服务不可用？</div><div><small>研究中</small>显存已满，第二个模型为什么一直等待？</div><div><small>只读诊断</small>指令重复、环境绑定与模型补偿复核</div><div><small>只读诊断</small>用户手动停用后被自动唤醒</div><div><small>只读诊断</small>切回窗口卡顿，但总 CPU 正常</div><div><small>研究中</small>数据库变大、锁等待与重复实例</div><div><small>研究中</small>空闲时持续占用 CPU</div></div></details></div></div><div class="survey-flow"><h3 class="splitlabel" id="survey">问卷分析流程</h3><p class="leadtext">问卷收回来，哪些问题能靠这张表回答，哪些还缺证据？<br>我独立完成过一次问卷调查，从发布问卷到撰写报告。后来把清洗和统计步骤整理成了一个可复用的 Skill 初版。</p>
 <div class="pipeline-wave-stage">
 <svg class="pipeline-sine-svg" preserveaspectratio="none" viewbox="0 0 1000 360">
 <defs>
