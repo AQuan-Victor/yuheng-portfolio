@@ -25,14 +25,34 @@
    const b=document.createElement('button');
    b.type='button'; b.textContent=label; b.onclick=fn;parent.append(b);return b;
  }
- function openImage(item){
-   const dialog=document.querySelector('#paper');
-   const img=dialog.querySelector('img');
+ function reading(item){
+   const art=item.image.dataset.art;
+   return ['advanced','junior','rag','bailian'].includes(art)
+    ?'preview-speed/read/'+art+'.webp':item.image.dataset.full||item.image.src;
+ }
+ let generation=0,transfer;
+ const modal=document.querySelector('#paper');
+ modal.addEventListener('close',()=>{
+   if(!modal.open){generation++;if(transfer)transfer.removeAttribute('src')}
+ });
+ async function openImage(item){
+   const token=++generation;
+   const img=modal.querySelector('img');
    img.loading='eager';
-   img.src=item.image.src;img.alt=item.image.alt;dialog.showModal();
-   const full=new Image();
-   full.onload=()=>{if(dialog.open&&img.src===item.image.src)img.src=full.src};
-   full.src=item.image.dataset.full||item.image.src;
+   img.src=item.image.src;img.alt=item.image.alt;modal.showModal();
+   const original=item.image.dataset.full||item.image.src;
+   const full=transfer=new Image();
+   full.fetchPriority='high';
+   full.src=original;
+   let done=false;
+   if(reading(item)!==original&&canWarm){
+     prepare(reading(item)).then(medium=>{
+       if(medium&&!done&&modal.open&&generation===token)img.src=medium.src;
+     });
+   }
+   try{await full.decode()}catch{return}
+   done=true;
+   if(modal.open&&generation===token)img.src=full.src;
  }
  for(const name of new Set(['全部',...records.map(r=>r.category)])){
    const b=button($('.filters'),name,()=>{
@@ -135,7 +155,14 @@
      const b=button(stations,'',()=>select(+b.dataset.index));
    }
  }
+ const {prepare,canWarm}=window.portfolioImages;
+ let warmTimer, inView=false;
+ function warmCurrent(){
+  clearTimeout(warmTimer);
+  if(canWarm&&inView)warmTimer=setTimeout(()=>prepare(reading(list[index])),240);
+ }
  function positionRails(reset){
+   warmCurrent();
    const start=Math.max(0,Math.min(index-2,list.length-5));
    [...$('.stations').children].forEach((b,i)=>{
      const n=start+i;
@@ -146,6 +173,7 @@
      if(!b.hidden)b.setAttribute('aria-label',pad(n+1)+' '+list[n].title);
    });
    const active=list[index].image.dataset.art;
+   if(nearby)loadArt(active);
    for(const layer of deck.querySelectorAll('.macro'))layer.classList.toggle('lit',layer.dataset.art===active);
  }
  const deck=$('.projector');
@@ -159,14 +187,24 @@
    layer.setAttribute('aria-hidden','true');
    deck.prepend(layer);
  }
+ let nearby=false;
+ function loadArt(art){
+   const layer=[...deck.querySelectorAll('.macro')].find(el=>el.dataset.art===art);
+   if(layer&&!layer.style.backgroundImage)layer.style.backgroundImage='url("fast/bg-'+art+'.webp")';
+ }
  const near=new IntersectionObserver(entries=>{
    if(!entries[0].isIntersecting)return;
    near.disconnect();
-   for(const layer of deck.querySelectorAll('.macro')){
-     layer.style.backgroundImage='url("fast/bg-'+layer.dataset.art+'.webp")';
-   }
- },{rootMargin:'900px'});
+   nearby=true;
+   loadArt(list[index].image.dataset.art);
+   if(canWarm)setTimeout(()=>{
+     for(const offset of [-1,1])loadArt(list[wrap(index+offset)].image.dataset.art);
+   },450);
+ },{rootMargin:'650px'});
  near.observe(deck);
+ new IntersectionObserver(([entry])=>{
+   inView=entry.isIntersecting;warmCurrent();
+ },{threshold:.25}).observe(deck);
  initRails();
  build();
 })();
