@@ -1483,11 +1483,55 @@ body:has(#curtain[open]){overflow:hidden}
 }
 }
 @media screen{.archive .reel button[data-pos="far"]{opacity:0}}
+</style><style>
+@media print{#epilogue,.inquiry{display:none}}
+@media screen{
+#hero{height:auto;min-height:max(100svh,660px);padding-block:84px 44px}
+#hero .signature p{margin:12px 0 20px}
+#hero .specialty{font-size:13px;color:#b5afa4;margin:16px 0}
+.inquiry{font-size:clamp(15px,1.14vw,18px);color:#ddd7ce;line-height:1.85;text-wrap:pretty}
+.inquiry strong{display:block;font-size:1.12em;color:#edcf9e;font-weight:600}
+.inquiry>div{margin-bottom:16px}
+.inquiry aside{font-size:.89em;color:#bdb6ac}
+#research.section-block{scroll-margin-top:max(96px,50vh - 205px)}
+#epilogue{padding:clamp(64px,10vh,120px) 0 0;scroll-margin-top:66px;position:relative}
+#finite-title{font-size:clamp(38px,4vw,62px);letter-spacing:.08em;color:#efd8b4;margin:0 0 24px}
+.mobile-pause{display:none}
+@media(max-width:560px){.mobile-pause{display:inline}}
+.invitation{text-align:center;font-size:clamp(17px,1.6vw,25px);line-height:2.1;color:#efe3ce;padding:17vh 0 14vh;text-wrap:balance}
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+ #epilogue table{animation:quietTable linear both;animation-timeline:view();animation-range:exit 60% exit 100%}
+ @keyframes quietTable{to{opacity:.35}}
+ }}
+.reflections{color:#d6d0c7;font-size:16px;line-height:1.9}
+.reflections table{width:100%;border-collapse:collapse;margin:24px 0}
+.reflections :is(th,td){text-align:left;padding:11px 0;border-bottom:1px solid #c19f6336;font-weight:400}
+.reflections th:first-child{width:34%;color:#ead5b5}
+.reflections thead th{color:#bca47d;font-size:14px;letter-spacing:.12em}
+.reflections p:last-child{margin:24px 0 34px}
+@media(max-width:800px){
+#hero{min-height:max(100svh,790px);padding-block:240px 38px}
+#hero .signature{padding-left:0}
+.inquiry{font-size:clamp(13px,3.54vw,16px)}
+.inquiry strong{font-size:1.055em}
+.reflections{font-size:15px}
+.reflections :is(table,tbody,tr,td,th){display:block;width:100%}
+.reflections thead{display:none}
+.reflections tbody th:first-child{width:100%;padding:12px 0 0;border:0;font-weight:600}
+.reflections td{padding:2px 0 12px;font-size:14px}
+}
+@supports(animation-timeline:view()){
+@media(prefers-reduced-motion:no-preference){
+.reflections tbody tr{animation:revealPractice linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+@keyframes revealPractice{from{opacity:.32}to{opacity:1}}
+}}
+}
 </style></head>
 <body>
 <div class="orbit-sky" aria-hidden="true"><canvas id="sky"></canvas><div class="rim"></div><div class="iron"></div></div>
 <div class="gravity-glow" id="gravityGlow"></div>
-<nav aria-label="章节目录" class="side-nav-progress"><a class="side-dot" href="#hero" data-target="hero" aria-label="首页"><div class="dot-circle"></div><span>START</span></a><a class="side-dot" href="#timeline" data-target="timeline" aria-label="教育背景"><div class="dot-circle"></div><span>EDU</span></a><a class="side-dot" href="#matrix" data-target="matrix" aria-label="作品集"><div class="dot-circle"></div><span>WORKS</span></a><a class="side-dot" href="#topology" data-target="topology" aria-label="个人 AI 系统"><div class="dot-circle"></div><span>AGENTS</span></a><a class="side-dot" href="#pipeline" data-target="pipeline" aria-label="数据分析"><div class="dot-circle"></div><span>DATA</span></a><a class="side-dot" href="#research" data-target="research" aria-label="正在探索"><div class="dot-circle"></div><span>LAB</span></a><a class="side-dot" href="#metrics" data-target="metrics" aria-label="荣誉与认证"><div class="dot-circle"></div><span>AWARDS</span></a></nav>
+<nav aria-label="章节目录" class="side-nav-progress"><a class="side-dot" href="#hero" data-target="hero" aria-label="首页"><div class="dot-circle"></div><span>START</span></a><a class="side-dot" href="#timeline" data-target="timeline" aria-label="教育背景"><div class="dot-circle"></div><span>EDU</span></a><a class="side-dot" href="#matrix" data-target="matrix" aria-label="作品集"><div class="dot-circle"></div><span>WORKS</span></a><a class="side-dot" href="#topology" data-target="topology" aria-label="个人 AI 系统"><div class="dot-circle"></div><span>AGENTS</span></a><a class="side-dot" href="#pipeline" data-target="pipeline" aria-label="数据分析"><div class="dot-circle"></div><span>DATA</span></a><a class="side-dot" href="#metrics" data-target="metrics" aria-label="荣誉与认证"><div class="dot-circle"></div><span>AWARDS</span></a><a class="side-dot" href="#research" data-target="research" aria-label="正在探索"><div class="dot-circle"></div><span>LAB</span></a></nav>
 <header class="nav-bar" role="banner">
 <div class="nav-inner">
 <a class="brand" href="#hero">
@@ -1498,7 +1542,7 @@ body:has(#curtain[open]){overflow:hidden}
 <button class="btn btn-tawny-glass" onclick="window.print()">打印简历</button>
 <button class="btn btn-gold-solid" onclick="copyEmail()">复制邮箱</button>
 </div>
-<button id="menuKey" aria-expanded="false" aria-controls="jump">目录 ☰</button></div><nav id="jump" hidden><a href="#hero">01　首页</a><a href="#timeline">02　教育背景</a><a href="#matrix">03　作品集</a><a href="#topology">04　个人 AI 系统</a><a href="#pipeline">05　数据分析</a><a href="#research">06　正在探索</a><a href="#metrics">07　荣誉与认证</a></nav></header>
+<button id="menuKey" aria-expanded="false" aria-controls="jump">目录 ☰</button></div><nav id="jump" hidden><a href="#hero">01　首页</a><a href="#timeline">02　教育背景</a><a href="#matrix">03　作品集</a><a href="#topology">04　个人 AI 系统</a><a href="#pipeline">05　数据分析</a><a href="#metrics">06　荣誉与认证</a><a href="#research">07　正在探索</a></nav></header>
 <main class="spine-narrative-flow">
 <div class="container">
 <!-- 【板块一 / 首屏】 -->
@@ -1507,7 +1551,12 @@ body:has(#curtain[open]){overflow:hidden}
 <div class="machine"><canvas aria-hidden="true" id="mechanism"></canvas></div>
 <div class="signature"><div class="folio">PORTFOLIO　 /　 SHANGHAI</div>
 <h1>李雨恒</h1><div class="latin">YUHENG LI</div>
-<p>上海理工大学　·　智能化制造试验班<br/>专业意向　过程装备与控制工程</p>
+<p>上海理工大学　·　智能化制造试验班</p>
+<div class="inquiry">
+<div>当一个人的时间、精力、注意力和经验都有限时，<strong>技术能够在多大程度上拓展他的能力边界？</strong></div>
+<div>而当我们不断借助技术突破自身的局限时，<strong>又该如何避免技术本身成为新的局限？</strong></div>
+<aside>我还没有答案。<br>这里记录的是我寻找答案的过程。</aside>
+</div>
 <div class="specialty">AI Agent　/　数据分析　/　演示设计</div><a href="#timeline">教育背景　↓</a>　　<a href="#matrix">浏览作品　↓</a></div>
 <button aria-label="暂停浑天仪动画" id="motion">Ⅱ</button>
 </section>
@@ -1672,16 +1721,36 @@ buttons[1].click();
 </div>
 </div>
 </div></section>
-<section class="section-block" id="research">
-<div class="spine-planet-anchor"><div class="planet-sonar-wave"></div></div>
-<div class="block-header"><div class="block-tag">ONGOING EXPLORATIONS</div><h2 class="block-title">正在探索</h2>
-</div><div class="contents-notes">
-<button aria-haspopup="dialog" aria-controls="curtain"><span>01　 Warden Doctor</span><strong>经验也有保质期吗？</strong><em>读札记　↗</em></button>
-<button aria-haspopup="dialog" aria-controls="curtain"><span>02　 agent-bus</span><strong>自动化之后，我为什么更忙了？</strong><em>读札记　↗</em></button>
-</div></section>
 <section class="section-block" id="metrics"><div class="spine-planet-anchor"><div class="planet-sonar-wave"></div></div>
 <div id="honors" class="block-header"><div class="block-tag">AWARDS &amp; CERTIFICATES</div><h2 class="block-title">荣誉与认证</h2></div>
 <a class="awardjump" href="#handbook">查看获奖作品 · 新生手册 ↑</a><div class="cert-summary" hidden>浪尖 Workshop Skill 设计比赛 · 团队冠军　｜　阿里达摩院 · 人工智能训练师（初级、高级）<br>阿里云 Apsara Clouder · RAG 应用构建及优化、基于百炼平台构建智能体应用</div><div class="papers credentials"><button data-category="竞赛"><img loading="lazy" decoding="async" alt="浪尖 Workshop 冠军证书照片" src="fast/workshop.webp" data-full="workshop.jpg" data-art="workshop" data-layout="wide"/><span>浪尖 Workshop</span><strong>Skill 设计比赛 · 团队冠军</strong><em>查看证书 ↗</em></button><button data-category="认证"><img loading="lazy" alt="阿里达摩院 · 人工智能训练师（高级）证书" src="fast/advanced.webp" data-full="damo-advanced.jpg" data-art="advanced" data-layout="detail"/><span>阿里达摩院</span><strong>人工智能训练师（高级）</strong><em>查看证书 ↗</em></button><button data-category="认证"><img loading="lazy" decoding="async" alt="达摩院人工智能训练师初级证书" src="fast/junior.webp" data-full="达摩院初级.jpg" data-art="junior" data-layout="detail"/><span>阿里达摩院</span><strong>人工智能训练师（初级）</strong><em>查看证书 ↗</em></button><button data-category="专项"><img loading="lazy" alt="阿里云 Apsara Clouder · RAG 应用构建及优化证书" src="fast/rag.webp" data-full="clouder-rag.png" data-art="rag" data-layout="wide"/><span>阿里云 Apsara Clouder</span><strong>RAG 应用构建及优化</strong><em>查看证书 ↗</em></button><button data-category="专项"><img loading="lazy" alt="阿里云 Apsara Clouder · 基于百炼平台构建智能体应用证书" src="fast/bailian.webp" data-full="clouder-bailian.png" data-art="bailian" data-layout="detail"/><span>阿里云 Apsara Clouder</span><strong>基于百炼平台构建智能体应用</strong><em>查看证书 ↗</em></button></div></section>
+<section class="section-block" id="research">
+<div class="spine-planet-anchor"><div class="planet-sonar-wave"></div></div>
+<div class="block-header"><div class="block-tag">ONGOING EXPLORATIONS</div><h2 class="block-title">正在探索</h2>
+</div><div class="reflections">
+<p>起初，我关心的是这些工具还能替我做些什么。<br>后来，我开始关心，为了让它们继续工作，我又付出了什么。</p>
+</div>
+<div class="contents-notes">
+<button aria-haspopup="dialog" aria-controls="curtain"><span>01　 Warden Doctor</span><strong>经验也有保质期吗？</strong><em>阅读札记　↗</em></button>
+<button aria-haspopup="dialog" aria-controls="curtain"><span>02　 agent-bus</span><strong>自动化之后，我为什么更忙了？</strong><em>阅读札记　↗</em></button>
+</div></section>
+<section id="epilogue" aria-labelledby="finite-title">
+<div class="reflections">
+<h2 id="finite-title">有限。</h2>
+<p>整理这些作品时，我才发现，过去那些看似互不相关的尝试，其实有着相似的出发点。</p>
+<table aria-label="我的实践与面对的局限"><thead><tr><th scope="col">我的实践</th><th scope="col">我所面对的局限</th></tr></thead>
+<tbody><tr><th scope="row">个人知识库</th><td>一个人能够记住和调用的知识有限</td></tr>
+<tr><th scope="row">音视频自动化处理</th><td>一个人能够消化的信息有限</td></tr>
+<tr><th scope="row">多源论文检索</th><td>一个人能够覆盖的搜索范围有限</td></tr>
+<tr><th scope="row">多智能体协作</th><td>一个人能够同时协调的事务有限</td></tr>
+<tr><th scope="row">新生手册 Skill</th><td>一个人能够提出的问题，受限于已有的经验</td></tr>
+<tr><th scope="row">Warden Doctor</th><td>而那些曾经帮助我们的经验，有时也会成为负担</td></tr>
+<tr><th scope="row">数据分析与可视化</th><td>拥有数据，未必意味着拥有理解</td></tr>
+<tr><th scope="row">演示设计与表达</th><td>拥有思想，也未必意味着能够传递思想</td></tr>
+</tbody></table>
+</div>
+<p class="invitation">一个人的能力终究有限。<br>所以，我也期待与你一起，<br class="mobile-pause">做些一个人做不出来的事。</p>
+</section>
 <!-- 【板块八 / 联系方式】 -->
 
 
@@ -1708,13 +1777,11 @@ buttons[1].click();
 <h4 style="font-size:1.05rem; font-weight:800; color:#fff; margin-bottom:12px;">电子邮箱 / Mail</h4>
 <ul class="footer-links-list">
 <li><span>主邮箱：</span><a href="mailto:3418319304@qq.com">3418319304@qq.com</a></li>
-<li><span>网易邮箱：</span><a href="mailto:15308309089@163.com">15308309089@163.com</a></li>
 </ul>
 </div>
 <div>
 <h4 style="font-size:1.05rem; font-weight:800; color:#fff; margin-bottom:12px;">联络与空间 / Contact</h4>
 <ul class="footer-links-list">
-<li><span>电话 / 微信：</span><a href="tel:15308309089">15308309089</a></li>
 <li><span>GitHub：</span><a href="https://github.com/AQuan-Victor">AQuan-Victor ↗</a></li>
 </ul>
 </div>
@@ -1745,9 +1812,10 @@ buttons[1].click();
       });
 
       if (closestSection) {
-        const id = closestSection.id;
+        const atEnd = document.getElementById('epilogue').getBoundingClientRect().top <= viewportCenter;
+        const id = atEnd ? 'epilogue' : closestSection.id;
         const index=Array.from(sections).indexOf(closestSection);
-        document.querySelector('#chapter-name').textContent='0'+(index+1)+' / 07　'+sideDots[index].getAttribute('aria-label');
+        document.querySelector('#chapter-name').textContent=atEnd ? '有限。' : '0'+(index+1)+' / 07　'+sideDots[index].getAttribute('aria-label');
         document.documentElement.style.setProperty('--progress',(100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%');
         sideDots.forEach(dot => {
           if (dot.getAttribute('data-target') === id) { dot.classList.add('active'); }
