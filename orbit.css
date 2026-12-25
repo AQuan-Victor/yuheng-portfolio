@@ -1,0 +1,67 @@
+.orbit-sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 98% 20%,#423322,transparent 45%),linear-gradient(155deg,#06070b,#101318 65%,#090808)}
+.orbit-sky canvas{width:100%;height:100%;position:absolute}
+.iron{position:absolute;inset:-10%;background:url(foundry.webp) right center/cover no-repeat;filter:saturate(.6);opacity:.72;mask-image:linear-gradient(105deg,#0006,transparent 24%,#0002 54%,#000 85%);transform:translateY(var(--drift,0px))}
+.rim{position:absolute;top:66%;left:-74vw;width:170vw;height:170vw;border-radius:50%;background:radial-gradient(closest-side,#030407 95%,#141a21 99%,#c5a97e);box-shadow:0 0 4px #ffdfb3,0 -8px 38px #a6875544;opacity:.65}
+.orbit-sky:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#07080aa6,#07080ad4 22%,#07080ab0 65%,#08090a38)}
+.spine-narrative-flow{position:relative;z-index:1}
+.machine{background-color:#09090b;mask-image:linear-gradient(black 87%,transparent)}
+.nav-inner{gap:clamp(16px,4vw,68px)}
+.chapter{flex:1;display:flex;align-items:center;gap:22px;color:#d2b991;font-size:13px;letter-spacing:.12em}
+.chapter i{flex:1;height:1px;background:linear-gradient(90deg,#ddb677 var(--progress,0%),#bea07135 0)}
+.hub,#menuKey,#jump a,.endline a{color:#e8d5b8;text-decoration:none}
+.hub{font-size:14px}
+#menuKey{display:none}
+#jump{background:#111113fa;padding:14px 6%;position:absolute;top:100%;inset-inline:0;border-bottom:1px solid #907248}
+#jump:not([hidden]){display:grid;grid-template-columns:1fr 1fr}
+#jump a{padding:14px 0}
+.intro{margin-bottom:26px}
+.prize{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:5%}
+.prize h3{color:#e4c28d;font-size:clamp(18px,2vw,26px);margin-top:14px}
+.papers{display:block}
+.papers button{width:100%;display:flex;align-items:center;justify-content:center;gap:24px;background:#111113a8}
+.papers img{width:46%;height:200px}
+#timeline .papers{margin-top:16px}
+#timeline .papers button{padding:8px;width:fit-content}
+#timeline .papers img{width:92px;height:60px}
+#timeline .papers em{padding-right:12px}
+.endline{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid #b5986544;padding:36px max(7%,calc((100% - 1160px)/2));color:#d8c6af;background:#090a0be8}
+@media screen{
+.section-block:not(#hero){opacity:1;transform:none;scroll-margin-top:64px}
+.section-block:not(#hero).active-section{opacity:1}
+#honors{scroll-margin-top:110px}
+.side-dot:not(.active){color:#bdb1a1}
+@media(min-width:1100px){main.spine-narrative-flow>.container{max-width:min(1210px,82vw)}}
+@media(max-width:1099px){
+.side-nav-progress{display:none}
+#menuKey{display:block;cursor:pointer;border:0;background:none;font-size:14px;min-height:44px}
+}
+@media(max-width:800px){
+.chapter,.hub{display:none}
+.nav-inner{gap:10px;padding-inline:14px}
+.nav-tools{margin-left:auto}
+.prize{display:block}
+.prize .papers img{height:122px;width:36%}
+.prize .papers button{padding:10px}
+.endline{font-size:14px;gap:18px}
+.iron{background-position:38% 50%;opacity:.53;mask-image:linear-gradient(120deg,#0006,transparent 32%,#000 98%)}
+.orbit-sky:after{background:#08090a91}
+.section-block:not(#hero){opacity:1}
+}
+@media(max-width:365px){.nav-tools .btn-tawny-glass{display:none}}
+}
+@media print{.orbit-sky,#menuKey,.chapter,.hub,#jump,.endline{display:none!important}}
+.endline summary{cursor:pointer;color:#e4ca9f}
+.endline details{line-height:1.9}
+@media screen{
+html{scroll-padding-top:0}
+.iron{opacity:.9}
+@media(max-width:800px){
+.iron{background-position:73% 50%;opacity:.85;mask-image:linear-gradient(105deg,transparent,#000a 56%,#000)}
+.orbit-sky:after{background:linear-gradient(90deg,#08090ad4,#08090aa3 64%,#08090a66)}
+}
+}
+#metrics .credentials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px}
+#metrics .credentials button{display:grid;grid-template-columns:34% 1fr;gap:10px 16px;justify-items:start}
+#metrics .credentials img{width:100%;height:145px;grid-row:1/4}
+#metrics .credentials strong{font-size:clamp(16px,1.4vw,20px)}
+@media(max-width:600px){#metrics .credentials img{height:105px}#metrics .credentials button{padding:12px}}

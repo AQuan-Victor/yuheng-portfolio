@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上海理工大学 · 大学信息差大白话手册</title>
+  <style>
+/* 改编自《大学信息差大白话手册》v8.1，布局与样式取自作者原版。 */
+:root{
+  --ink:#1b2231; --ink-strong:#10141f;
+  --paper:#f6f4ef; --paper-2:#efede6;
+  --navy:#0d1220; --navy-2:#161e33; --navy-3:#1f2942;
+  --gold:#b8912e; --gold-deep:#8a6d1a; --gold-bright:#e3c56b; --gold-soft:#f4ecd4;
+  --line:#e2ddd0; --line-2:#d5cfc0; --muted:#6e7382;
+  --warn:#b3401f; --ok:#2e7d4f;
+  --r-lg:14px; --r-md:12px; --r-sm:8px;
+  --shadow-1:0 1px 2px rgba(18,23,38,.05),0 2px 10px rgba(18,23,38,.05);
+  --shadow-2:0 2px 6px rgba(18,23,38,.07),0 12px 32px rgba(18,23,38,.09);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --sans:"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  --mono:"Cascadia Code",Consolas,"JetBrains Mono","Microsoft YaHei",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);
+     line-height:1.92;font-size:15.5px;
+     font-feature-settings:"tnum";text-rendering:optimizeLegibility;
+     -webkit-font-smoothing:antialiased}
+::selection{background:var(--gold-bright);color:var(--ink-strong)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#c9c2b2;border-radius:8px;border:2px solid var(--paper)}
+::-webkit-scrollbar-thumb:hover{background:#b3ab97}
+aside ::-webkit-scrollbar-thumb{background:#2c3650;border-color:var(--navy)}
+
+/* ---------- 阅读进度 ---------- */
+#progress{position:fixed;top:0;left:0;height:2.5px;width:0;z-index:99;
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold-bright));
+  box-shadow:0 0 8px rgba(227,197,107,.5)}
+
+/* ---------- 侧边导航 ---------- */
+aside{position:fixed;top:0;left:0;bottom:0;width:300px;background:var(--navy);color:#c6cbd8;
+  overflow-y:auto;padding:26px 18px 44px;z-index:50;
+  border-right:1px solid rgba(255,255,255,.04)}
+aside h1{color:#f4f2ea;font-size:20px;line-height:1.4;letter-spacing:.5px;font-weight:700}
+aside h1 b{color:var(--gold-bright)}
+aside .sub{font-size:11.5px;color:#7e8598;margin:8px 0 16px;padding-bottom:14px;
+  border-bottom:1px solid #1e2639;letter-spacing:2px}
+aside nav a{position:relative;display:block;color:#a7aec0;text-decoration:none;font-size:13px;
+  padding:5.5px 11px;border-radius:var(--r-sm);transition:color .25s var(--ease),background .25s var(--ease),padding .25s var(--ease)}
+aside nav a::before{content:"";position:absolute;left:0;top:20%;bottom:20%;width:2.5px;border-radius:2px;
+  background:var(--gold-bright);transform:scaleY(0);transition:transform .3s var(--ease)}
+aside nav a:hover{color:#fff;background:var(--navy-2);padding-left:14px}
+aside nav a.on{color:var(--gold-bright);background:var(--navy-2);font-weight:600;padding-left:15px}
+aside nav a.on::before{transform:scaleY(1)}
+aside .grp{font-size:10.5px;color:#5e667c;letter-spacing:3px;margin:16px 0 5px;padding-left:11px;font-weight:600}
+aside .brand{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:13px;border-bottom:1px solid #1e2639}
+aside .brand img{width:46px;height:44px;background:#fff;border-radius:50%;padding:3px;flex:none}
+aside .brand .bt{font-size:14px;color:#f4f2ea;letter-spacing:1.5px;line-height:1.5;font-weight:600}
+aside .brand .bt span{font-size:11px;color:#7e8598;font-weight:400;letter-spacing:.5px}
+
+/* ---------- 主区 ---------- */
+main{margin-left:300px;padding:0 0 90px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 44px}
+
+/* ---------- 免责声明 ---------- */
+.disclaimer{background:#fdf6ec;border:1px solid #eccf9f;border-left:4px solid #cf8a1a;border-radius:var(--r-md);
+  padding:16px 22px;margin:26px 0 0;font-size:13px;color:#5c4a26;line-height:1.85}
+.disclaimer b.t{color:#9c6207;font-size:14.5px;display:block;margin-bottom:2px}
+.disclaimer ol{margin:8px 0 0 18px}
+.disclaimer li{margin:4px 0}
+
+/* ---------- 门厅 Hero ---------- */
+header.hero{position:relative;color:#f2f1ea;overflow:hidden;
+  background:radial-gradient(1100px 460px at 82% -10%,#26304f 0%,transparent 62%),
+             linear-gradient(160deg,var(--navy) 0%,#131a2c 58%,#0d1220 100%);
+  padding:64px 0 40px;margin-bottom:52px;border-bottom:1px solid rgba(227,197,107,.18)}
+header.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:
+   radial-gradient(420px 200px at 12% 112%,rgba(227,197,107,.10),transparent 70%),
+   repeating-linear-gradient(0deg,transparent 0 47px,rgba(255,255,255,.022) 47px 48px)}
+header.hero>.wrap{position:relative;z-index:1}
+.mast{display:flex;align-items:center;gap:26px}
+.badge{width:92px;height:90px;border-radius:50%;background:#fff;padding:6px;flex:none;
+  box-shadow:0 0 0 5px rgba(227,197,107,.14),0 10px 30px rgba(0,0,0,.4)}
+.sch{font-size:12.5px;letter-spacing:4px;color:var(--gold-bright);margin-bottom:8px;font-weight:600}
+header.hero h2{font-size:clamp(30px,4.2vw,44px);letter-spacing:.5px;line-height:1.22;font-weight:800}
+header.hero h2 b{color:var(--gold-bright)}
+.motto{color:#b9bfd0;font-size:13.5px;margin-top:10px;letter-spacing:1px}
+.hero .meta{margin-top:18px;color:#8b92a6;font-size:12.5px;max-width:760px;line-height:1.8}
+.hero .meta b{color:var(--gold-bright)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);margin-top:30px;
+  border-top:1px solid rgba(255,255,255,.10);border-bottom:1px solid rgba(255,255,255,.10)}
+.stat{text-align:center;padding:18px 8px 15px;border-left:1px solid rgba(255,255,255,.10)}
+.stat:first-child{border-left:none}
+.stat b{display:block;font-size:clamp(24px,2.6vw,32px);color:var(--gold-bright);
+  font-family:var(--mono);font-weight:600;line-height:1.15;letter-spacing:-.5px}
+.stat span{font-size:12px;color:#9aa1b5;letter-spacing:.5px}
+details.log{margin-top:26px;background:rgba(255,255,255,.045);border:1px solid rgba(227,197,107,.22);
+  border-radius:var(--r-md);padding:0;overflow:hidden}
+details.log>summary{cursor:pointer;list-style:none;padding:12px 18px;font-size:13.5px;font-weight:600;
+  color:var(--gold-bright);user-select:none;transition:background .25s}
+details.log>summary::-webkit-details-marker{display:none}
+details.log>summary::before{content:"▸";display:inline-block;margin-right:9px;transition:transform .3s var(--ease)}
+details.log[open]>summary::before{transform:rotate(90deg)}
+details.log>summary:hover{background:rgba(255,255,255,.05)}
+details.log .muted{color:#aab0c2;font-size:12.5px;line-height:1.9;padding:2px 18px 14px;max-width:none}
+details.log .muted b{color:var(--gold-bright)}
+
+/* ---------- 章节与标题 ---------- */
+section{margin:58px 0}
+h3.sec{position:relative;font-size:clamp(19px,2vw,22.5px);font-weight:800;color:var(--ink-strong);
+  margin:0 0 18px;padding:0 0 14px 20px;letter-spacing:.3px;
+  border-bottom:1px solid var(--line-2)}
+h3.sec::before{content:"";position:absolute;left:0;top:5px;bottom:19px;width:5px;border-radius:3px;
+  background:linear-gradient(180deg,var(--gold-bright),var(--gold-deep))}
+h4{font-size:16px;font-weight:700;margin:26px 0 10px;color:#232a3d;letter-spacing:.2px}
+h4::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;
+  background:var(--gold);margin-right:9px;vertical-align:2px;opacity:.85}
+p{margin:11px 0;max-width:76ch}
+.muted{color:var(--muted);font-size:13px;line-height:1.85}
+strong{color:var(--ink-strong);font-weight:650}
+.warn{color:var(--warn);font-weight:600}
+
+/* ---------- 表格 ---------- */
+.tw{margin:14px 0;overflow-x:auto;border-radius:var(--r-md);
+  box-shadow:var(--shadow-1);border:1px solid var(--line);background:#fff}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13.8px;line-height:1.7}
+th{background:#f1eee5;color:#3c4356;padding:10px 14px;text-align:left;font-weight:700;
+  font-size:12.3px;letter-spacing:1px;white-space:nowrap;border-bottom:2px solid #d9d2bf}
+td{padding:9px 14px;border-top:1px solid #efeadf;vertical-align:top;transition:background .2s}
+tr:hover td{background:#faf8f1}
+td b{color:var(--ink-strong)}
+
+/* ---------- 提示卡 ---------- */
+.card{position:relative;background:#fffdf6;border:1px solid #eadfb8;border-left:4px solid var(--gold);
+  border-radius:var(--r-lg);padding:16px 22px;margin:18px 0;box-shadow:var(--shadow-1)}
+.card .t{font-weight:700;color:var(--gold-deep);font-size:14.5px;display:block;margin-bottom:7px;letter-spacing:.5px}
+.card p{margin:6px 0;font-size:14px;line-height:1.85;max-width:none}
+.card b.k{color:var(--gold-deep)}
+
+/* ---------- 折叠板块 ---------- */
+details.block{margin:30px 0;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;
+  box-shadow:var(--shadow-1);overflow:hidden;transition:box-shadow .3s}
+details.block:hover{box-shadow:var(--shadow-2)}
+details.block[open]{box-shadow:var(--shadow-2)}
+details.block>summary{cursor:pointer;list-style:none;padding:17px 24px;font-size:17px;font-weight:700;
+  background:linear-gradient(90deg,#f2eee1,#fffdf8 62%);color:var(--ink-strong);user-select:none;
+  display:flex;align-items:center;transition:background .25s}
+details.block>summary:hover{background:linear-gradient(90deg,#ede8d6,#fbf8ef 62%)}
+details.block>summary::-webkit-details-marker{display:none}
+details.block>summary::before{content:"";width:9px;height:9px;margin-right:13px;flex:none;
+  border-right:2.2px solid var(--gold-deep);border-bottom:2.2px solid var(--gold-deep);
+  transform:rotate(-45deg);transition:transform .3s var(--ease)}
+details.block[open]>summary::before{transform:rotate(45deg);margin-top:-4px}
+details.block>.inner{padding:6px 30px 24px;animation:detailsIn .45s var(--ease)}
+@keyframes detailsIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ---------- 链接 ---------- */
+a{color:var(--gold-deep);text-decoration:none;
+  background:linear-gradient(var(--gold),var(--gold)) left 100%/0 1.5px no-repeat;
+  transition:background-size .3s var(--ease),color .2s}
+a:hover{color:#6b5310;background-size:100% 1.5px}
+
+/* ---------- 回到顶部 ---------- */
+#topBtn{position:fixed;right:28px;bottom:28px;width:46px;height:46px;border:none;border-radius:50%;
+  background:var(--gold-bright);color:var(--ink-strong);font-size:18px;cursor:pointer;opacity:0;
+  pointer-events:none;transition:.35s var(--ease);box-shadow:0 6px 20px rgba(0,0,0,.28);z-index:60;
+  transform:translateY(8px)}
+#topBtn.show{opacity:1;pointer-events:auto;transform:none}
+#topBtn:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.32)}
+#topBtn:active{transform:translateY(-1px) scale(.96)}
+
+/* ---------- 搜索 ---------- */
+#searchBox{position:fixed;top:14px;right:26px;z-index:90;width:min(400px,90vw)}
+#searchBox input{width:100%;padding:10px 18px;border-radius:999px;border:1px solid rgba(227,197,107,.4);
+  background:rgba(13,18,32,.92);backdrop-filter:blur(8px);color:#ece9dd;font-size:13.5px;outline:none;
+  box-shadow:0 4px 18px rgba(0,0,0,.35);transition:border .25s,box-shadow .25s}
+#searchBox input::placeholder{color:#788096}
+#searchBox input:focus{border-color:var(--gold-bright);box-shadow:0 4px 22px rgba(227,197,107,.25)}
+#searchResults{display:none;margin-top:8px;background:#fffdf9;border:1px solid var(--line);
+  border-radius:var(--r-md);max-height:62vh;overflow-y:auto;box-shadow:var(--shadow-2)}
+#searchResults.show{display:block}
+#searchResults .r{padding:11px 16px;cursor:pointer;border-bottom:1px solid #f1ede2;transition:background .15s}
+#searchResults .r:last-child{border-bottom:none}
+#searchResults .r:hover,#searchResults .r.sel{background:var(--gold-soft)}
+#searchResults .rt{font-weight:700;font-size:13.5px;color:var(--ink-strong)}
+#searchResults .rs{font-size:12.5px;color:#5c6270;margin-top:2px;line-height:1.55}
+#searchResults .rs b{color:var(--gold-deep)}
+mark.hit{background:#ffe08a;color:#4c3b08;padding:0 2px;border-radius:3px}
+#searchHint{font-size:10.5px;color:#788096;margin-top:5px;text-align:right}
+
+/* ---------- 页脚 ---------- */
+footer.foot{margin-top:60px;padding:30px 0 6px;border-top:1px solid var(--line-2);text-align:center;
+  color:var(--muted);font-size:13px;letter-spacing:3px}
+footer.foot b{color:var(--gold-deep)}
+
+@media (max-width:1120px){.wrap{padding:0 30px}}
+@media (max-width:960px){
+  aside{position:static;width:auto;height:auto;border-right:none;border-bottom:1px solid #1e2639;
+    padding:20px 18px 18px}
+  aside nav{columns:2;column-gap:14px}
+  aside nav a{break-inside:avoid}
+  aside .grp{break-inside:avoid}
+  main{margin-left:0}
+  header.hero{padding:44px 0 32px}
+  .stats{grid-template-columns:repeat(2,1fr);border:none}
+  .stat{border:1px solid rgba(255,255,255,.08);border-radius:var(--r-md);margin-top:10px;
+    background:rgba(255,255,255,.035)}
+  .stat:nth-child(odd){border-left:1px solid rgba(255,255,255,.08)}
+  .stat:last-child{grid-column:1/-1}
+  .badge{width:74px;height:72px}
+  #searchBox{top:10px;right:12px;width:min(300px,62vw)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  body{font-size:14.5px}
+  aside nav{columns:1}
+  .mast{gap:16px}
+  .sch{font-size:11px;letter-spacing:2px}
+  details.block>.inner{padding:4px 16px 18px}
+  .card{padding:13px 15px}
+  #topBtn{right:16px;bottom:16px}
+}
+@media print{
+  aside,#topBtn,#progress,#searchBox{display:none}
+  main{margin:0}
+  details.block{page-break-inside:avoid}
+  header.hero{background:var(--navy);-webkit-print-color-adjust:exact}
+}
+
+/* D3 表格首列吸附（separate 才能让 sticky 生效） */
+.tw table{border-collapse:separate;border-spacing:0}
+.tw td:first-child,.tw th:first-child{position:sticky;left:0;z-index:1}
+.tw th:first-child{background:#f1eee5}
+.tw td:first-child{background:#fff;box-shadow:inset -1px 0 0 #efeadf}
+.tw tr:hover td:first-child{background:#faf8f1}
+
+h3.sec{padding-right:44px}
+.cpy{position:absolute;right:0;top:-3px;width:30px;height:30px;border:1px solid var(--line-2);
+  border-radius:8px;background:#fff;color:var(--muted);cursor:pointer;font-size:13px;opacity:0;
+  transition:opacity .25s,color .2s,border-color .2s;display:inline-flex;align-items:center;justify-content:center}
+h3.sec:hover .cpy,.cpy:focus-visible{opacity:1}
+.cpy:hover{color:var(--gold-deep);border-color:var(--gold)}
+#toast{position:fixed;bottom:34px;left:50%;transform:translate(-50%,14px);background:var(--ink-strong);
+  color:#f2efe4;font-size:13px;padding:9px 18px;border-radius:999px;opacity:0;pointer-events:none;
+  transition:.3s var(--ease);z-index:98;letter-spacing:.5px}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+/* D5 搜索结果计数 */
+#searchResults .rc{font-size:11px;color:var(--muted);padding:8px 16px 2px;letter-spacing:1px}
+/* D1 移动端抽屉导航 */
+#topbar{display:none;position:fixed;top:0;left:0;right:0;height:50px;z-index:96;background:var(--navy);
+  color:#f0eee4;align-items:center;gap:11px;padding:0 13px;border-bottom:1px solid #1e2639}
+#topbar .burger{width:38px;height:38px;border:none;border-radius:8px;background:transparent;color:inherit;
+  font-size:19px;cursor:pointer;transition:background .2s}
+#topbar .burger:hover{background:var(--navy-2)}
+#topbar .tt{font-size:13.5px;font-weight:700;letter-spacing:1px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#topbar .vv{font-size:10.5px;color:#7e8598;white-space:nowrap}
+#backdrop{position:fixed;inset:0;background:rgba(8,12,22,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:94}
+#backdrop.show{opacity:1;pointer-events:auto}
+@media (max-width:960px){
+  #topbar{display:flex}
+  aside{position:fixed;top:0;left:0;bottom:0;width:min(320px,85vw);height:auto;
+    transform:translateX(-103%);transition:transform .4s var(--ease);z-index:95;
+    box-shadow:0 0 60px rgba(0,0,0,.5)}
+  aside.open{transform:none}
+  main{margin-top:50px}
+  #searchBox{top:58px}
+}
+
+.calc{background:#fffdf6;border:1px solid #eadfb8;border-radius:var(--r-lg);padding:18px 22px;
+  margin:18px 0;box-shadow:var(--shadow-1)}
+.calc .ct{font-weight:700;color:var(--gold-deep);font-size:14.5px;display:block;margin-bottom:12px;letter-spacing:.5px}
+.calc .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:7px 14px}
+.calc label{display:flex;align-items:center;gap:7px;font-size:13px;color:#3c4356;cursor:pointer;user-select:none}
+.calc input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;flex:none}
+.calc input[type=number],.calc select{width:76px;padding:4px 8px;border:1px solid var(--line-2);
+  border-radius:8px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}
+.calc input[type=number]:focus,.calc select:focus{outline:none;border-color:var(--gold)}
+.calc .row{display:flex;align-items:center;gap:8px;font-size:13px;color:#3c4356;margin:7px 0;flex-wrap:wrap}
+.calc .out{margin-top:14px;padding:13px 16px;background:var(--navy);color:#f0eee4;border-radius:var(--r-md);
+  display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;font-family:var(--mono)}
+.calc .out b{font-size:24px;color:var(--gold-bright);font-weight:600;line-height:1.1}
+.calc .out .lb{font-size:11.5px;color:#8b92a6;font-family:var(--sans);display:block;margin-top:2px}
+.calc .out .st{font-size:12.5px;font-family:var(--sans);width:100%}
+.calc .out .good{color:#8fe0ae}.calc .out .bad{color:#ffa488}
+.calc .hint{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.75}
+
+.calc .btn{border:1px solid var(--line-2);background:#fff;border-radius:8px;padding:5px 14px;
+  font:inherit;font-size:12.5px;color:#3c4356;cursor:pointer;transition:.2s}
+.calc .btn:hover{border-color:var(--gold);color:var(--gold-deep)}
+
+/* 通用手册的结构与响应式补充。 */
+html{scroll-padding-top:18px}
+button,input{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:8px;top:6px;z-index:110;background:#fff;padding:5px 10px;transform:translateY(-145%)}
+.skip:focus{transform:none}
+.rail-title{color:#f4f2ea;font-size:20px;line-height:1.4;letter-spacing:.5px;font-weight:700}
+.rail-title b{color:var(--gold-bright)}
+aside .brand .bt span{display:block}
+aside .brand .bt span:empty{display:none}
+.navgrp{border:0}
+.navgrp>.grp{list-style:none}
+.navgrp>.grp::-webkit-details-marker{display:none}
+.navgrp:not([open])>.grp::after{transform:rotate(-90deg)}
+#nav ul,#searchResults{list-style:none}
+#nav a.numbered{display:grid;grid-template-columns:1.42rem minmax(0,1fr);gap:.35rem}
+.nav-number{font-variant-numeric:tabular-nums;color:inherit}
+.nav-tools{margin:7px 0}
+header.hero h1{font-size:clamp(30px,4.2vw,44px);letter-spacing:.5px;line-height:1.22;font-weight:800}
+header.hero h1 b{color:var(--gold-bright)}
+.mast .sch,.mast .motto{max-width:none}
+.hero .stats{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr))}
+.disclaimer .t{padding-right:min(410px,42%)}
+.chapter{margin:30px 0}
+details.block>summary h2{font:inherit;color:inherit}
+details.block>.inner{animation:none}
+.entry{margin:30px 0 34px;overflow-wrap:anywhere}
+.entry:first-child{margin-top:18px}
+.entry:last-child{margin-bottom:13px}
+.entry:focus,.appendix:focus{outline:none}
+.entry:target h3.sec{border-color:var(--gold)}
+.article-number{color:var(--gold-deep);font-family:var(--mono);font-size:.9em;margin-right:.65em}
+.card ul{padding-left:1.3rem}
+.cite,.status,.source-scope{font-size:12.5px;color:var(--muted)}
+.status{color:var(--gold-deep);font-weight:700;margin-bottom:5px}
+.source-list{padding-left:1.6rem}
+.source-list li{margin-bottom:.7rem}
+.source-list li:target{background:var(--gold-soft);border-radius:var(--r-sm)}
+.source-scope{display:block}
+h2.sec{position:relative;font-size:clamp(19px,2vw,22.5px);font-weight:800;color:var(--ink-strong);margin:0 0 18px;padding:0 0 14px 20px;border-bottom:1px solid var(--line-2)}
+h2.sec::before{content:"";position:absolute;left:0;top:5px;bottom:19px;width:5px;border-radius:3px;background:linear-gradient(180deg,var(--gold-bright),var(--gold-deep))}
+.tw table caption{text-align:left;padding:9px 14px;font-weight:700}
+#searchResults .r{display:block}
+#searchResults .r:focus{background:var(--gold-soft);outline-offset:-3px}
+#searchResults .rt,#searchResults .rs{display:block}
+#topBtn:not(.show){visibility:hidden}
+#backdrop{border:0}
+.course-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:.5rem;align-items:end;margin:.5rem 0}
+.course-row label{display:grid;gap:.3rem}
+.calc .course-row input{width:100%;min-width:0}
+.calc output{font-size:.86rem}
+@media(max-width:960px){
+  html{scroll-padding-top:112px}
+  aside{visibility:hidden}
+  aside.open{visibility:visible}
+  body.drawer-open #searchBox{visibility:hidden}
+  main{margin-top:106px}
+  #searchBox{top:57px;left:13px;right:13px;width:auto}
+  #searchHint{display:none}
+  #searchBox input{padding:7px 13px}
+  .disclaimer{margin-top:12px;padding:10px 13px}
+  .disclaimer .t{padding-right:0}
+  header.hero{margin-bottom:28px;padding:28px 0 25px}
+  .hero .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:19px}
+  .stat{margin:0;padding:10px 5px}
+  .stat:last-child{grid-column:auto}
+  .stat:last-child:nth-child(odd){grid-column:1/-1}
+  .cpy{opacity:1}
+}
+@media(max-width:390px){
+  .mast .badge{width:52px;height:52px}
+  .course-row{gap:.35rem}
+  .calc{padding:13px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+@media print{
+  #topbar,#backdrop,#toast,.cpy{display:none!important}
+  main{margin:0;padding:0}
+}
+
+  </style>
+</head>
+<body>
+  <div id="progress" aria-hidden="true"></div>
+  <a class="skip" href="#handbook">跳到正文</a>
+  <div id="topbar">
+    <button class="burger" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="打开或关闭目录">☰</button>
+    <span class="tt">大学信息差大白话手册</span>
+    <span class="vv">上海理工大学</span>
+  </div>
+  <button type="button" id="backdrop" tabindex="-1" aria-label="关闭目录"></button>
+  <aside id="sidebar">
+    <div class="brand"><div class="bt">上海理工大学<span>2026级 · 工科试验班（智能化制造类）</span><span>2026-12-06</span></div></div>
+    <p class="rail-title">大学信息差<br><b>大白话手册</b></p>
+    <nav id="nav" aria-label="手册目录"><ul class="nav-tools"><li><a href="#links">网址总表</a></li><li><a href="#glossary">名词速查表</a></li></ul>
+<details class="navgrp" open data-chapter="now"><summary class="grp">板块一 · 现在先做</summary><ul><li><a class="numbered" href="#final-exam"><span class="nav-number" aria-hidden="true">01</span><span>期末考试与寒假</span></a></li><li><a class="numbered" href="#course-selection"><span class="nav-number" aria-hidden="true">02</span><span>下学期选课</span></a></li><li><a class="numbered" href="#grades-review"><span class="nav-number" aria-hidden="true">03</span><span>成绩复查</span></a></li><li><a class="numbered" href="#makeup"><span class="nav-number" aria-hidden="true">04</span><span>补考缓考重修</span></a></li><li><a class="numbered" href="#student-card"><span class="nav-number" aria-hidden="true">05</span><span>学生证与在读证明</span></a></li></ul></details>
+<details class="navgrp" open data-chapter="major"><summary class="grp">板块二 · 大类与专业</summary><ul><li><a class="numbered" href="#what-is"><span class="nav-number" aria-hidden="true">06</span><span>你所在的大类</span></a></li><li><a class="numbered" href="#major-list"><span class="nav-number" aria-hidden="true">07</span><span>22 个专业</span></a></li><li><a class="numbered" href="#tuition"><span class="nav-number" aria-hidden="true">08</span><span>学费与住宿费</span></a></li><li><a class="numbered" href="#fenliu-rule"><span class="nav-number" aria-hidden="true">09</span><span>分流成绩算法</span></a></li><li><a class="numbered" href="#fenliu-timeline"><span class="nav-number" aria-hidden="true">10</span><span>分流时间线</span></a></li><li><a href="#peiyang">培养方案</a></li><li><a class="numbered" href="#choose-major"><span class="nav-number" aria-hidden="true">11</span><span>怎么选专业</span></a></li></ul></details>
+<details class="navgrp" open data-chapter="credits"><summary class="grp">板块三 · 学分绩点</summary><ul><li><a class="numbered" href="#gpa-table"><span class="nav-number" aria-hidden="true">12</span><span>绩点换算</span></a></li><li><a class="numbered" href="#gpa-calc"><span class="nav-number" aria-hidden="true">13</span><span>累计平均绩点</span></a></li><li><a class="numbered" href="#warning"><span class="nav-number" aria-hidden="true">14</span><span>学业警示</span></a></li><li><a class="numbered" href="#years"><span class="nav-number" aria-hidden="true">15</span><span>修业年限</span></a></li><li><a class="numbered" href="#degree"><span class="nav-number" aria-hidden="true">16</span><span>学位条件</span></a></li></ul></details>
+<details class="navgrp" open data-chapter="exam"><summary class="grp">板块四 · 考试规则</summary><ul><li><a class="numbered" href="#exam-day"><span class="nav-number" aria-hidden="true">17</span><span>考试当天</span></a></li><li><a class="numbered" href="#cheating"><span class="nav-number" aria-hidden="true">18</span><span>作弊认定</span></a></li><li><a class="numbered" href="#cheat-result"><span class="nav-number" aria-hidden="true">19</span><span>作弊后果</span></a></li><li><a class="numbered" href="#cancel-exam"><span class="nav-number" aria-hidden="true">20</span><span>取消考核资格</span></a></li><li><a class="numbered" href="#exempt"><span class="nav-number" aria-hidden="true">21</span><span>免听与免修</span></a></li><li><a class="numbered" href="#cet"><span class="nav-number" aria-hidden="true">22</span><span>社会考试</span></a></li></ul></details>
+<details class="navgrp" open data-chapter="transfer"><summary class="grp">板块五 · 转专业</summary><ul><li><a class="numbered" href="#transfer-rule"><span class="nav-number" aria-hidden="true">23</span><span>转专业规则</span></a></li><li><a class="numbered" href="#transfer-process"><span class="nav-number" aria-hidden="true">24</span><span>转专业流程</span></a></li><li><a class="numbered" href="#transfer-example"><span class="nav-number" aria-hidden="true">25</span><span>往期示例：转出</span></a></li><li><a class="numbered" href="#transfer-after"><span class="nav-number" aria-hidden="true">26</span><span>转专业之后</span></a></li></ul></details>
+<details class="navgrp" open data-chapter="awards"><summary class="grp">板块六 · 奖助推免</summary><ul><li><a class="numbered" href="#scholarship"><span class="nav-number" aria-hidden="true">27</span><span>优秀学生奖学金</span></a></li><li><a class="numbered" href="#scholarship-cancel"><span class="nav-number" aria-hidden="true">28</span><span>奖学金取消条件</span></a></li><li><a class="numbered" href="#national"><span class="nav-number" aria-hidden="true">29</span><span>国家级奖学金</span></a></li><li><a class="numbered" href="#aid"><span class="nav-number" aria-hidden="true">30</span><span>助学贷款与勤工助学</span></a></li><li><a class="numbered" href="#tuimian"><span class="nav-number" aria-hidden="true">31</span><span>推免</span></a></li></ul></details>
+<details class="navgrp" open data-chapter="service"><summary class="grp">板块七 · 办事入口</summary><ul><li><a class="numbered" href="#contacts"><span class="nav-number" aria-hidden="true">32</span><span>常用电话</span></a></li><li><a class="numbered" href="#timetable"><span class="nav-number" aria-hidden="true">33</span><span>上课时间</span></a></li><li><a href="#pending-materials">待补资料</a></li></ul></details>
+<ul class="nav-tools"><li><a href="#calculator">绩点与学分加权试算</a></li><li><a href="#action-plan">行动清单</a></li><li><a href="#sources">资料出处</a></li></ul></nav>
+  </aside>
+  <main id="handbook" tabindex="-1">
+    <div class="wrap">
+      <section class="disclaimer">
+        <b class="t">使用说明（请先阅读）</b>
+        <ol>
+          <li><b>整理依据</b>：手册汇总学校与院系公开文件及本次提供的材料，出处附在对应条目后。</li>
+          <li><b>适用对象</b>：先核对封面上的入学年级、学院与专业。大类招生的学生同时留意本届分流细则。</li>
+          <li><b>办理前核对</b>：选课、分流、评奖和推免等事项，以适用于你的当期通知和本人教务系统为准。</li>
+          <li><b>资料缺口</b>：标为「待确认」的条目附了可继续查找的文件或官方入口。</li>
+          <li><b>分享与复查</b>：分享手册时保留核对日期和原文链接，遇到新通知时可以回到出处核对。</li>
+        </ol>
+      </section>
+    </div>
+    <header class="hero"><div class="wrap"><div class="mast"><div class="names"><p class="sch">上海理工大学 · University of Shanghai for Science and Technology</p><h1>大学信息差<b>大白话手册</b></h1><p class="motto">2026级 · 工科试验班（智能化制造类）</p></div></div><p class="meta">给 2026 级工科试验班（智能化制造类）新生的离线手册：先办眼前的事，再讲清学分、分流、转专业和奖助规则。所有规则都标了出处，看不清的地方标了“待确认”。 · <b>核对日期 2026-12-06</b></p><div class="stats"><div class="stat"><b>7</b><span>主题板块</span></div><div class="stat"><b>35</b><span>手册条目</span></div><div class="stat"><b>19</b><span>资料出处</span></div><div class="stat"><b>2</b><span>待确认条目</span></div></div><details class="log"><summary>核对说明</summary><p class="muted">本次只采用学校官网、教务处、信息公开网和基础学部公开页面，未使用知识库内旧资料。规则以 2026 年 9 月发布的《本科学生手册（2026）》和 2026 级招生章程为主；涉及 2027 年才发生的分流、转专业，只写现行办法和往期示例，具体名额与日期等当年通知。</p></details></div></header>
+    <div class="wrap">
+      <section id="links" tabindex="-1"><h2 class="sec">网址总表</h2><div class="tw"><table><thead><tr><th scope="col">常用官网与办事入口</th><th scope="col">链接</th></tr></thead><tbody><tr><td>上海理工大学教务处</td><td><a href="https://jwc.usst.edu.cn/">打开入口</a></td></tr><tr><td>上海理工大学本科生院</td><td><a href="https://bksy.usst.edu.cn/">打开入口</a></td></tr><tr><td>上海理工大学本科招生网</td><td><a href="https://zhaoban.usst.edu.cn/">打开入口</a></td></tr><tr><td>上海理工大学信息公开网</td><td><a href="https://xxgk.usst.edu.cn/">打开入口</a></td></tr><tr><td>上海理工大学图书馆</td><td><a href="https://library.usst.edu.cn/">打开入口</a></td></tr><tr><td>上海理工大学一网畅学</td><td><a href="https://1906home.usst.edu.cn/">打开入口</a></td></tr><tr><td>上海理工大学学生网络信息服务快速指南（v2.1）</td><td><a href="https://net.usst.edu.cn/2021/0903/c6850a253554/page.htm">打开入口</a></td></tr></tbody></table></div></section>
+<section id="glossary" tabindex="-1"><h2 class="sec">名词速查表</h2><div class="tw" tabindex="0"><table><caption>名词速查：这些词到底指什么</caption><thead><tr><th scope="col">名词</th><th scope="col">一句话解释</th></tr></thead><tbody><tr><td>学分</td><td>一门课修完并及格后得到的计量单位；毕业要看总学分够不够。</td></tr><tr><td>绩点</td><td>把百分制成绩换算成 0—4.5 的数值，用来比较学习质量。</td></tr><tr><td>累计平均绩点</td><td>主修专业全部课程按学分加权后的平均绩点；辅修、微专业不算。</td></tr><tr><td>学分加权成绩</td><td>∑(课程成绩×课程学分)÷∑课程学分，分流和奖学金都用它。</td></tr><tr><td>综合成绩</td><td>大类分流用：学分加权成绩×90%＋综合表现成绩×10%。</td></tr><tr><td>综合表现成绩</td><td>学院按学生荣誉、竞赛、社会工作等评定的 10% 部分，细则由学院制定。</td></tr><tr><td>德育综合测评</td><td>学院每学期评的思想品德与日常表现分数，是奖学金必要条件之一。</td></tr><tr><td>大类分流</td><td>按大类招生的学生，第一学年末在大类内选具体专业。</td></tr><tr><td>转专业</td><td>变更专业大类或主修专业；每年春季学期统一办理。</td></tr><tr><td>学业警示</td><td>学年结束学分不达标时发的通知；累计三次可被退学。</td></tr><tr><td>缓考</td><td>因病因冲突不能参加期末考核，经批准后延到下一学期考。</td></tr><tr><td>补考</td><td>总评 1—59 分可参加的一次补救考试；补考及格只按 60 分计。</td></tr><tr><td>重修</td><td>补考仍不及格或想重学时，在后续学期重新修读并考试。</td></tr><tr><td>免听</td><td>绩点 3.00 以上可申请不跟班听课，但仍要完成作业和过程考核。</td></tr><tr><td>免修</td><td>通过开课学院免修考试（≥80 分）后直接取得该课学分。</td></tr><tr><td>推免</td><td>推荐优秀应届本科毕业生免试攻读研究生；累计绩点是基本依据。</td></tr></tbody></table></div></section>
+<section class="chapter" id="now" data-keywords="现在 期末 选课 寒假 xianzai"><details class="block" open><summary><h2>板块一 · 现在先做什么</h2></summary><div class="inner"><article id="final-exam" class="entry" data-search-item data-keywords="qimo kaoshi hanjia qm ks" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">01</span><span class="item-title">这学期什么时候考试、什么时候放寒假？</span></h3><p>按 2026—2027 学年校历，秋季学期第 19—20 周为考试周，即 2027 年 1 月 11 日至 1 月 24 日；寒假从 1 月 25 日开始，2 月 21 日结束；春季学期 2 月 22 日开学。具体到每门课的考试时间、地点和座位号，以教务管理系统里的“考试信息查询”为准。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>登录教务管理系统，逐门核对考试时间、地点和座位号。</li><li>按考试日程倒排复习，不要把高学分课留到最后一晚。</li></ul></div><p class="cite">依据 <a href="#source-xiaoli">上海理工大学2026—2027学年校历</a>、<a href="#source-shouce">上海理工大学本科学生手册（2026）</a></p></article><article id="course-selection" class="entry" data-search-item data-keywords="xuanke xk xueke" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">02</span><span class="item-title">下学期选课什么时候选？</span></h3><p>教务处通知，2026—2027 学年第二学期选课安排在第 16—17 周（按校历约 12 月 21 日至 1 月 3 日），第 15 周先发布课表；选课结束后原则上不再调整课程。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>第 15 周起在教务系统查看下学期的课表和教学班。</li><li>按培养计划建议学期选课；需要重修的同学留意重修选课通知。</li><li>选课开放后尽早提交，热门教学班满员后不再加位。</li></ul></div><p class="cite">依据 <a href="#source-xuanke">关于做好2026—2027学年第二学期本科教学任务落实、排课和选课工作的通知</a>、<a href="#source-xiaoli">上海理工大学2026—2027学年校历</a></p></article><article id="grades-review" class="entry" data-search-item data-keywords="chajuan chengji cj fuyi" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">03</span><span class="item-title">成绩出来觉得不对，能查卷吗？</span></h3><p>可以。成绩发布后至下一学期教学周开始之日起 10 个工作日内，向开课学院提交书面复查申请，学院 5 个工作日内反馈；对复查结果仍有异议，可在 3 个工作日内向教务处申请复核，教务处 5 个工作日内反馈，复核结果为最终结果。复查只查漏评、错评、合分、登分差错，不重新判卷。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>先截图保存成绩页面和课程信息。</li><li>在期限内向开课学院教务办提交《查卷申请表》。</li></ul></div><p class="cite">依据 <a href="#source-kaohe">上海理工大学全日制本科生课程考核管理办法（上理工教〔2025〕11号）</a></p></article><article id="makeup" class="entry" data-search-item data-keywords="bukao huankao chongxiu bk hk cx" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">04</span><span class="item-title">挂科了怎么办：补考、缓考、重修</span></h3><p>总评 1—59 分可以申请补考，补考卷面 60 分及以上只按 60 分计入；补考不设缓考，实践类课程不设补考。因病、时间冲突等不能参加期末考核的，要在考核前办缓考；缓考安排到下一学期，缓考不及格没有补考。补考缺考或仍不及格，可在后续学期重修，重修要办手续，未办手续不得参加考核。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>先确认自己属于补考、缓考还是重修，三条路的办理时间不同。</li><li>补考要在规定时间完成“补考确认”，否则不能进考场。</li><li>缓考须在考前提交书面申请和证明；突发情况在 5 个工作日内补办。</li></ul></div><p class="cite">依据 <a href="#source-kaohe">上海理工大学全日制本科生课程考核管理办法（上理工教〔2025〕11号）</a>、<a href="#source-huankao">关于全日制本科生缓考申请的补充规定</a></p></article><article id="student-card" class="entry" data-search-item data-keywords="xueshengzheng zaidu xsz zdat" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">05</span><span class="item-title">学生证丢了、要开在读证明去哪办？</span></h3><p>在学生发展中心 407 室办理。补办学生证先在学工一体化系统（或 Welink 搜“学工系统”）提交申请，再带一寸照片和校园卡到现场；在读证明同样线上申请，审核后可自行下载带章电子版。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>线上提交申请，别直接跑现场。</li><li>补办学生证 7 个工作日后领取，并回学院补注册。</li></ul></div><p class="cite">依据 <a href="#source-shouce">上海理工大学本科学生手册（2026）</a></p></article></div></details></section>
+<section class="chapter" id="major" data-keywords="大类 专业 智能化制造 分流 dalei"><details class="block" open><summary><h2>板块二 · 你读的大类与专业</h2></summary><div class="inner"><article id="what-is" class="entry" data-search-item data-keywords="zhizao dalei" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">06</span><span class="item-title">“工科试验班（智能化制造类）”到底是什么？</span></h3><p>它是按大类招生、第一学年不分具体专业的培养单位，2026 级包含 22 个本科专业；第一学年末按学校规定进行专业分流，之后才进入具体专业培养。2026 级智造类学生由基础学部集中管理，主要在军工路 1100 号校区。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>先确认自己的大类名称、班级和辅导员。</li><li>大一不要按某一个专业的课表自我设限，先把数学、物理、英语和工程基础打牢。</li></ul></div><p class="cite">依据 <a href="#source-zhaosheng">上海理工大学2026年秋季高考招生章程</a>、<a href="#source-jichuwenjian">基础学部2026年学部行政文件</a></p></article><article id="major-list" class="entry" data-search-item data-keywords="zhuanye 22 mingdan" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">07</span><span class="item-title">分流时能选哪些专业？</span></h3><p>2026 年招生章程列出的 22 个专业如下。分流当年实际可填名单、各专业计划人数以教务处公布的分流计划为准。</p><div class="tw" tabindex="0"><table><caption>工科试验班（智能化制造类）涵盖专业（2026 年招生章程）</caption><thead><tr><th scope="col">序号</th><th scope="col">专业名称</th></tr></thead><tbody><tr><td>1</td><td>机械设计制造及其自动化</td></tr><tr><td>2</td><td>材料成型及控制工程</td></tr><tr><td>3</td><td>工业设计</td></tr><tr><td>4</td><td>过程装备与控制工程</td></tr><tr><td>5</td><td>车辆工程</td></tr><tr><td>6</td><td>材料科学与工程</td></tr><tr><td>7</td><td>能源与动力工程</td></tr><tr><td>8</td><td>新能源科学与工程</td></tr><tr><td>9</td><td>储能科学与工程</td></tr><tr><td>10</td><td>机器人工程</td></tr><tr><td>11</td><td>土木工程</td></tr><tr><td>12</td><td>建筑环境与能源应用工程</td></tr><tr><td>13</td><td>交通工程</td></tr><tr><td>14</td><td>环境工程</td></tr><tr><td>15</td><td>生物医学工程</td></tr><tr><td>16</td><td>康复工程</td></tr><tr><td>17</td><td>食品科学与工程</td></tr><tr><td>18</td><td>食品质量与安全</td></tr><tr><td>19</td><td>应用化学</td></tr><tr><td>20</td><td>生物技术</td></tr><tr><td>21</td><td>医学影像技术</td></tr><tr><td>22</td><td>智能医学工程</td></tr></tbody></table></div><p class="cite">依据 <a href="#source-zhaosheng">上海理工大学2026年秋季高考招生章程</a></p></article><article id="tuition" class="entry" data-search-item data-keywords="xuefei sf zhusu" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">08</span><span class="item-title">大类阶段学费和住宿费是多少？</span></h3><p>工科试验班按理工体类收费，7000 元/学年；专业分流后按所属学科门类收费。住宿费每生每学年最高不超过 1200 元。学费按学年收取，不能跨学年预收。</p><div class="tw" tabindex="0"><table><caption>2026 年收费标准</caption><thead><tr><th scope="col">项目</th><th scope="col">标准</th></tr></thead><tbody><tr><td>工科试验班学费</td><td>7000 元/学年</td></tr><tr><td>分流后学费</td><td>按专业所属学科门类：文科 6500、理工体 7000、医学 7400 元/学年</td></tr><tr><td>住宿费</td><td>最高不超过 1200 元/学年</td></tr></tbody></table></div><p class="cite">依据 <a href="#source-zhaosheng">上海理工大学2026年秋季高考招生章程</a>、<a href="#source-shouce">上海理工大学本科学生手册（2026）</a></p></article><article id="fenliu-rule" class="entry" data-search-item data-keywords="fenliu fl zonghe jisuan" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">09</span><span class="item-title">大类分流按什么成绩排？</span></h3><p>综合成绩 = 学分加权成绩 × 90% + 综合表现成绩 × 10%。学分加权成绩按一年级所有课程（不含短学期）计算；综合表现由学生所在学院评定，竞赛、荣誉、社会工作等按学院细则计入。综合成绩相同时，学分加权成绩高者优先；处分期内要等同一志愿其他学生选完再选。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>把大一每门课都当成分流成绩，别只盯期末。</li><li>竞赛、荣誉、社会工作留好证书和证明，综合表现要用。</li></ul></div><p class="cite">依据 <a href="#source-fenliu">上海理工大学全日制本科生大类分流实施办法（上理工〔2020〕176号）</a>、<a href="#source-jichuwenjian">基础学部2026年学部行政文件</a></p></article><article id="fenliu-timeline" class="entry" data-search-item data-keywords="fenliu shijian zhiyuan fl" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">10</span><span class="item-title">分流什么时候填志愿、什么时候出结果？</span></h3><p>按现行办法，分流在一年级第二学期短学期进行：考试周开始前填报志愿，志愿数要等于大类内专业数；第二学期成绩（不含短学期）公布后评定综合成绩并确认专业；名单经审核后由教务处公布。对 2026 级来说，关键时间落在 2027 年 6 月前后，具体日期以 2027 年通知为准。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>2027 年春季学期开学后盯教务处和基础学部通知。</li><li>填志愿前把 22 个专业都了解一遍，志愿要填满、排序要想清楚。</li></ul></div><p class="cite">依据 <a href="#source-fenliu">上海理工大学全日制本科生大类分流实施办法（上理工〔2020〕176号）</a></p></article><article id="peiyang" class="entry pending" data-search-item data-keywords="" tabindex="-1"><p class="status">待确认</p><h3 class="sec"><span class="item-title">本届培养方案和大一课程在哪看？</span></h3><p>公开渠道没有查到 2026 级工科试验班（智能化制造类）的完整培养方案，所以这里不写具体课程和毕业学分。可登录教务管理系统，在“信息查询—培养计划”查看本人适用的方案；也可以问基础学部教务办公室（1100 校区，65691506）。拿到 PDF 或截图后，可以把大一课程表补进本手册。</p></article><article id="choose-major" class="entry" data-search-item data-keywords="xuanzhuanye xzy xuanze" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">11</span><span class="item-title">怎么判断一个专业适不适合自己？</span></h3><p>先看三件事：培养方案里的核心课你愿不愿意学四年；专业对应的行业和岗位你能不能接受；分流计划的名额和往年热度你是否够得着。教务处“专业介绍”页有每个专业的 PDF 或视频，比招生群里的只言片语可靠。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>在教务处“专业介绍”页逐个看目标专业的培养目标和核心课程。</li><li>找该专业大二学长问真实课表和作业量，但把“个人经验”和“学校规则”分开。</li></ul></div><p class="cite">依据 <a href="#source-jwc">上海理工大学教务处</a>、<a href="#source-zhaosheng">上海理工大学2026年秋季高考招生章程</a></p></article></div></details></section>
+<section class="chapter" id="credits" data-keywords="学分 绩点 xf jd 学业"><details class="block" open><summary><h2>板块三 · 学分、绩点与学业警示</h2></summary><div class="inner"><article id="gpa-table" class="entry" data-search-item data-keywords="jidian jd 4.5 huansuan" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">12</span><span class="item-title">成绩怎么换成绩点？</span></h3><p>学校用 4.5 制：95—100 分 4.5，90—94 分 4.0，85—89 分 3.5，80—84 分 3.0，75—79 分 2.5，70—74 分 2.0，61—69 分 1.5，60 分 1.0，59 分及以下 0。</p><div class="tw" tabindex="0"><table><caption>课程成绩与绩点换算（上理工〔2026〕92号第十九条）</caption><thead><tr><th scope="col">百分制成绩</th><th scope="col">绩点</th><th scope="col">等级</th></tr></thead><tbody><tr><td>95—100</td><td>4.5</td><td>优秀</td></tr><tr><td>90—94</td><td>4.0</td><td>优秀</td></tr><tr><td>85—89</td><td>3.5</td><td>良好</td></tr><tr><td>80—84</td><td>3.0</td><td>良好</td></tr><tr><td>75—79</td><td>2.5</td><td>中等</td></tr><tr><td>70—74</td><td>2.0</td><td>中等</td></tr><tr><td>61—69</td><td>1.5</td><td>及格</td></tr><tr><td>60</td><td>1.0</td><td>及格</td></tr><tr><td>59 及以下</td><td>0</td><td>不及格</td></tr></tbody></table></div><p class="cite">依据 <a href="#source-xueji">上海理工大学全日制本科生学籍管理办法（上理工〔2026〕92号）</a></p></article><article id="gpa-calc" class="entry" data-search-item data-keywords="jidian jisuan leiji" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">13</span><span class="item-title">累计平均绩点怎么算、有什么用？</span></h3><p>累计平均绩点是主修专业全部课程按学分加权后的平均绩点，辅修、微专业课程不计入。它是申请推免、修读辅修和申请学士学位的基本依据。单科绩点高但学分少，对累计绩点拉动有限；反过来，一门高学分课程失手，影响会很明显。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>每学期末用教务系统成绩单核对一次累计绩点。</li><li>高学分课程优先保，别用选修课的高分自我安慰。</li></ul></div><p class="cite">依据 <a href="#source-xueji">上海理工大学全日制本科生学籍管理办法（上理工〔2026〕92号）</a></p></article><article id="warning" class="entry" data-search-item data-keywords="xueyejingshi tuixue xyjs xuefen" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">14</span><span class="item-title">学分不够会怎样？</span></h3><p>一年级结束时取得学分须高于 25 学分，二年级结束高于 60 学分，三年级及以上结束高于 100 学分。第一次不达标发“学业警示通知书”；第二次发“退学警告通知书”，原则上要降级修读；第三次按退学处理。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>每学年结束核对一次已获学分。</li><li>收到警示后立刻找辅导员和学院教务办排重修计划，不要拖到第二次。</li></ul></div><p class="cite">依据 <a href="#source-xueji">上海理工大学全日制本科生学籍管理办法（上理工〔2026〕92号）</a></p></article><article id="years" class="entry" data-search-item data-keywords="xiuye yannian yx biye" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">15</span><span class="item-title">大学最多能读几年？</span></h3><p>四年制本科基本修业年限 4 年，允许缩短 1 年或延长 2 年，最长 6 年；因创业休学可延长 3 年，最长 7 年。延长修业年限以学年为单位，最长不超过两学年，且不能超过最长修业年限；延长期间作为在校学生管理。</p><p class="cite">依据 <a href="#source-xueji">上海理工大学全日制本科生学籍管理办法（上理工〔2026〕92号）</a>、<a href="#source-shouce">上海理工大学本科学生手册（2026）</a></p></article><article id="degree" class="entry" data-search-item data-keywords="xuewei xw xueweizheng" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">16</span><span class="item-title">拿学士学位要什么条件？</span></h3><p>取得培养计划规定的全部学分、准予毕业，且主修专业累计平均绩点达到 1.80 及以上，可授予学士学位。受行政拘留或刑事犯罪、未获毕业证、绩点低于 1.80、超过最长修业年限等情况不授予；学术失信受留校察看或记过两次以上，一般也不授予。</p><p class="cite">依据 <a href="#source-xuewei">上海理工大学全日制本科毕业生授予学士学位管理办法（上理工〔2017〕129号）</a></p></article></div></details></section>
+<section class="chapter" id="exam" data-keywords="考试 考场 作弊 kaoshi"><details class="block" open><summary><h2>板块四 · 考试与课堂规则</h2></summary><div class="inner"><article id="exam-day" class="entry" data-search-item data-keywords="kaoshi kaochang ks zhunkao" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">17</span><span class="item-title">考试当天要注意什么？</span></h3><p>开考前 10 分钟进考场，按指定座位就坐；迟到 15 分钟以上禁止入场，按缺考处理。必须带校园一卡通或学生证，以及有效身份证件。手机、智能手表、手环、平板等一律不得带入考场。开考 30 分钟后才能交卷离场。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>前一晚把证件和文具装好，别早上现找。</li><li>手机留在宿舍或关机放进包里，不要带进座位。</li></ul></div><p class="cite">依据 <a href="#source-shouce">上海理工大学本科学生手册（2026）</a></p></article><article id="cheating" class="entry" data-search-item data-keywords="zuobi kaochangjilv zb jizuo" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">18</span><span class="item-title">哪些行为会被认定为作弊？</span></h3><p>请人代考或代人考试、组织或介绍作弊、身上或桌面持有与考试内容有关的信息、抄袭或协助抄袭、抢夺他人试卷、使用有存储/编程/查询功能的电子设备、交换试卷或草稿纸等，都构成作弊。考试结束后发现答案雷同、伪造材料取得考试资格，也会被认定。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>不要抱“只看一眼”的侥幸，持有就可能被认定。</li><li>开考前把桌面字迹、抽屉里的纸张清干净，有情况先报告监考。</li></ul></div><p class="cite">依据 <a href="#source-shouce">上海理工大学本科学生手册（2026）</a></p></article><article id="cheat-result" class="entry" data-search-item data-keywords="chufen zuobi cf jiguo" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">19</span><span class="item-title">作弊被抓会有什么后果？</span></h3><p>该门课程总评成绩记零分，并按《学生纪律处分规定》给予处分。处分期内不能转专业、不能参评奖学金；学术失信受留校察看或记过两次以上，一般不予授予学士学位。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>处分不是“这门课重修就完了”，会跟学籍和学位挂钩。</li><li>有异议按申诉程序走，不要找监考老师说情。</li></ul></div><p class="cite">依据 <a href="#source-shouce">上海理工大学本科学生手册（2026）</a>、<a href="#source-xuewei">上海理工大学全日制本科毕业生授予学士学位管理办法（上理工〔2017〕129号）</a></p></article><article id="cancel-exam" class="entry" data-search-item data-keywords="quxiaozige qxzg kuangke" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">20</span><span class="item-title">什么情况下会被取消考试资格？</span></h3><p>无故缺课达三分之一及以上、作业未完成二分之一及以上、未按教学要求完成课内实验、实习实验报告抄袭等，教师可取消考核资格。被取消资格后不能参加期末考、缓考、补考，课程总评记零分。</p><p class="cite">依据 <a href="#source-kaohe">上海理工大学全日制本科生课程考核管理办法（上理工教〔2025〕11号）</a></p></article><article id="exempt" class="entry" data-search-item data-keywords="mianting mianxiu mt mx" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">21</span><span class="item-title">可以免听、免修吗？</span></h3><p>累计平均绩点 3.00 及以上，可申请每学期免听不超过 8 学分（思政、军体、实践类除外），但仍要交作业、参加实践和过程考核。免修要参加开课学院组织的免修考试，80 分及以上才准予免修；思政、军体、实践类不得免修，申请要在开课前一学期第 15 周提出。</p><p class="cite">依据 <a href="#source-kaohe">上海理工大学全日制本科生课程考核管理办法（上理工教〔2025〕11号）</a></p></article><article id="cet" class="entry" data-search-item data-keywords="siliuji cet jisuanji putonghua sij" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">22</span><span class="item-title">四六级、计算机考试、普通话什么时候能考？</span></h3><p>大一学生可以自愿报考全国大学英语四、六级，从大二起全部本科生均可报；上海市高等学校信息技术水平考试从大二起可报，一般安排在 10 月底至 11 月初；普通话水平测试一般大二下报名、大三上测试，在校全日制本科生可免费参加一次。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>关注教务处网站“社会考试”通知，别只等班群转发。</li><li>四级越早过越好，但不要为了刷分挤占大一基础课。</li></ul></div><p class="cite">依据 <a href="#source-shouce">上海理工大学本科学生手册（2026）</a></p></article></div></details></section>
+<section class="chapter" id="transfer" data-keywords="转专业 zhuanzhuanye zzy"><details class="block" open><summary><h2>板块五 · 转专业</h2></summary><div class="inner"><article id="transfer-rule" class="entry" data-search-item data-keywords="zhuanzhuanye zzy tiaojian" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">23</span><span class="item-title">什么时候能转专业、哪些情况不能转？</span></h3><p>学校每年春季学期统一安排转专业，一、二年级学生按《转专业实施细则》申请；入学第三年及以上不能转。招生时有特别规定、艺术类与非艺术类互转、第二学士学位或专科起点本科、已有转学或转专业经历、休学或保留学籍、应予退学、处分期内等情况不得转。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>大一第二学期开学后看教务处工作方案。</li><li>先对照“不得转专业”清单排除自己，再谈准备。</li></ul></div><p class="cite">依据 <a href="#source-zhuanzhuanye">上海理工大学全日制本科生转专业实施细则（上理工教〔2025〕14号）</a></p></article><article id="transfer-process" class="entry" data-search-item data-keywords="zhuanzhuanye minge liucheng" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">24</span><span class="item-title">转专业的流程和名额是怎样的？</span></h3><p>教务处发布方案；学院公布转入计划、条件和考核办法（转入计划原则上不低于该专业同年级学生数的 10%）；学生在规定时间提交申请；学院考核、确定名单；教务处提交专班审议后公布并变更学籍。被录取后不得放弃，也不能再次申请。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>对照学院方案确认可报专业、考核方式和时间节点。</li><li>按学院方案准备考核，别只盯绩点。</li></ul></div><p class="cite">依据 <a href="#source-zhuanzhuanye">上海理工大学全日制本科生转专业实施细则（上理工教〔2025〕14号）</a></p></article><article id="transfer-example" class="entry" data-search-item data-keywords="zhuanzhuanye lizi zzy" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">25</span><span class="item-title">往年智能化制造大类转出是什么门槛？</span></h3><p>以 2026 年基础学院方案（面向 2025 级）为例：工科试验班（智能化制造类）拟接收 215 人，按大类人数 12% 计算；必要条件是第一学期数学类课程至少一门不低于 80 分；符合条件者按加权平均分从高到低录取，同分看数学成绩。这是往期示例，2027 年方案以当年公布为准。</p><div class="tw" tabindex="0"><table><caption>2026 年基础学院转专业方案（2025 级，往期示例）</caption><thead><tr><th scope="col">项目</th><th scope="col">内容</th></tr></thead><tbody><tr><td>拟接收人数</td><td>215 人（按大类人数 12%）</td></tr><tr><td>必要条件</td><td>第一学期数学类课程至少一门 ≥80 分</td></tr><tr><td>录取办法</td><td>加权平均分从高到低；同分按数学成绩</td></tr><tr><td>适用</td><td>2025 级，2026 年春季办理</td></tr></tbody></table></div><p class="cite">依据 <a href="#source-jichuzhuan">基础学院2026年本科生转专业实施方案</a></p></article><article id="transfer-after" class="entry" data-search-item data-keywords="zhuanzhuanye xuefen shifou" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">26</span><span class="item-title">转成之后要注意什么？</span></h3><p>录取后要继续完成当前学期课程并参加考试；跨学科门类转专业原则上要降级修读，年级班级由转入学院确定；学费按学分制和转入专业标准分段计算；已修课程由转入学院认定转换，缺的课要补修。</p><p class="cite">依据 <a href="#source-zhuanzhuanye">上海理工大学全日制本科生转专业实施细则（上理工教〔2025〕14号）</a>、<a href="#source-shouce">上海理工大学本科学生手册（2026）</a></p></article></div></details></section>
+<section class="chapter" id="awards" data-keywords="奖学金 助学金 推免 jiangxuejin"><details class="block" open><summary><h2>板块六 · 奖学金、助学金与推免</h2></summary><div class="inner"><article id="scholarship" class="entry" data-search-item data-keywords="jiangxuejin jxj xuejin" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">27</span><span class="item-title">优秀学生奖学金怎么评？</span></h3><p>按学期评，第一至第七学期共七次，下一学期开学初评定。学习优秀奖学金看学期加权平均成绩和德育综合测评：特等奖 2500 元、比例不超过 0.3%、成绩不低于 90；一等 1500 元、不超过 3%、不低于 85；二等 800 元、不超过 9%、不低于 80；三等 500 元、不超过 17%、不低于 75。德育综合测评由学院制定细则。</p><div class="tw" tabindex="0"><table><caption>学习优秀奖学金（上理工学〔2025〕2号）</caption><thead><tr><th scope="col">等级</th><th scope="col">金额/学期</th><th scope="col">获奖比例</th><th scope="col">学期加权成绩</th></tr></thead><tbody><tr><td>特等奖</td><td>2500 元</td><td>≤0.3%</td><td>≥90</td></tr><tr><td>一等奖</td><td>1500 元</td><td>≤3%</td><td>≥85</td></tr><tr><td>二等奖</td><td>800 元</td><td>≤9%</td><td>≥80</td></tr><tr><td>三等奖</td><td>500 元</td><td>≤17%</td><td>≥75</td></tr></tbody></table></div><p class="cite">依据 <a href="#source-shouce">上海理工大学本科学生手册（2026）</a></p></article><article id="scholarship-cancel" class="entry" data-search-item data-keywords="jiangxuejin quxiao guake" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">28</span><span class="item-title">哪些情况会取消当学期奖学金资格？</span></h3><p>当学期修读课程有任何一门考试不及格（补考成绩不算），取消当学期优秀学生奖学金参评资格；学期内修读学分低于培养计划建议学分的 80%，也取消资格；受学院通报批评取消当学期资格，受纪律处分在处分期内不得参评；延长学年期间无参评资格。</p><p class="cite">依据 <a href="#source-shouce">上海理工大学本科学生手册（2026）</a></p></article><article id="national" class="entry" data-search-item data-keywords="guojia gj lizhi shizheng" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">29</span><span class="item-title">国家奖学金、上海市奖学金、励志奖学金呢？</span></h3><p>国家奖学金和上海市奖学金按学年评审，要求学习成绩和综合考评排名在评选范围内位于前 10%（部分特别突出者可放宽到 30%）；国家励志奖学金面向经家庭经济困难认定、成绩合格的二年级及以上学生，标准 5000 元/年。同一学年内国家奖学金、上海市奖学金、国家励志奖学金只能选一项。</p><p class="cite">依据 <a href="#source-shouce">上海理工大学本科学生手册（2026）</a></p></article><article id="aid" class="entry" data-search-item data-keywords="zhuxue dk qgzx kunnan" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">30</span><span class="item-title">家庭经济困难怎么办？</span></h3><p>新生报到有绿色通道；入学后可申请校园地或生源地国家助学贷款，本科生最高 20000 元/年，在校期间利息由国家财政补贴；通过每年 9 月的家庭经济困难认定后，还可申请国家助学金、临时困难补助和校内勤工助学岗位。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>需要贷款的同学先做困难认定，再按通知提交材料。</li><li>勤工助学岗位关注“上理资助”公众号和辅导员通知。</li></ul></div><p class="cite">依据 <a href="#source-shouce">上海理工大学本科学生手册（2026）</a></p></article><article id="tuimian" class="entry" data-search-item data-keywords="baoyan tuimian tm baoyan" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">31</span><span class="item-title">想保研，大一要做什么？</span></h3><p>累计平均绩点是申请推免的基本依据，具体遴选办法和评分细则由学校、学院按当年文件执行。大一能确定的是：别挂科、把绩点稳住、尽早进实验室或参加学科竞赛。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>大一先把高数、大物、英语学扎实。</li><li>大一下开始接触“大创”、学科竞赛和科研项目课程。</li></ul></div><p class="cite">依据 <a href="#source-xueji">上海理工大学全日制本科生学籍管理办法（上理工〔2026〕92号）</a>、<a href="#source-shouce">上海理工大学本科学生手册（2026）</a></p></article></div></details></section>
+<section class="chapter" id="service" data-keywords="电话 网址 办事 bangong"><details class="block" open><summary><h2>板块七 · 办事入口与联系方式</h2></summary><div class="inner"><article id="contacts" class="entry" data-search-item data-keywords="dianhua bangong lianxi" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">32</span><span class="item-title">常用电话和办公地点</span></h3><p>教务处各科室在学生发展中心 307/309；基础学部教务办在 1100 校区，电话 65691506；机械工程学院教学办在格致堂 301，电话 55129897。</p><div class="tw" tabindex="0"><table><caption>常用联系方式</caption><thead><tr><th scope="col">单位/业务</th><th scope="col">电话</th><th scope="col">地点</th></tr></thead><tbody><tr><td>基础学部教务办（大类学生）</td><td>65691506</td><td>1100 校区</td></tr><tr><td>基础学部学生工作办公室</td><td>65691505</td><td>1100 校区</td></tr><tr><td>教务处 排课选课</td><td>55274550 / 55271795</td><td>学生发展中心 307</td></tr><tr><td>教务处 学籍注册与异动</td><td>55275934</td><td>学生发展中心 307</td></tr><tr><td>教务处 学历与学位</td><td>55275209</td><td>学生发展中心 307</td></tr><tr><td>教务处 校内考试与社会考试</td><td>55272239</td><td>学生发展中心 307</td></tr><tr><td>机械工程学院教学办</td><td>55129897</td><td>格致堂 301</td></tr></tbody></table></div><p class="cite">依据 <a href="#source-shouce">上海理工大学本科学生手册（2026）</a></p></article><article id="timetable" class="entry" data-search-item data-keywords="shangke shijianbiao zuoxi" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">33</span><span class="item-title">上课时间表</span></h3><p>2026—2027 学年启用新版作息，上午 8:00 开始第一小节，晚上最后一大节 20:10 结束。</p><div class="tw" tabindex="0"><table><caption>上海理工大学上课时间表</caption><thead><tr><th scope="col">时段</th><th scope="col">大节</th><th scope="col">小节</th><th scope="col">时间</th></tr></thead><tbody><tr><td>上午</td><td>一</td><td>1—2</td><td>08:00—09:25</td></tr><tr><td>上午</td><td>二</td><td>3—5</td><td>09:45—11:55</td></tr><tr><td>下午</td><td>三</td><td>6—7</td><td>13:00—14:25</td></tr><tr><td>下午</td><td>四</td><td>8—10</td><td>14:45—16:55</td></tr><tr><td>晚上</td><td>五</td><td>11—13</td><td>18:00—20:10</td></tr></tbody></table></div><p class="cite">依据 <a href="#source-shouce">上海理工大学本科学生手册（2026）</a></p></article><article id="pending-materials" class="entry pending" data-search-item data-keywords="" tabindex="-1"><p class="status">待确认</p><h3 class="sec"><span class="item-title">这本手册还缺什么？</span></h3><p>还缺四份材料：① 2026 级工科试验班（智能化制造类）培养方案（大一课程、毕业学分）；② 基础学部《一年级本科生综合表现评定办法》全文（校内访问，决定分流 10%）；③ 2027 年大类分流计划与志愿填报通知；④ 2027 年转专业工作方案。拿到后可以补上具体课程、名额和日期。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>培养方案：教务系统“信息查询—培养计划”，或问基础学部教务办。</li><li>综合表现细则：基础学部网站“学部文件”，需校内网络。</li><li>分流与转专业：2027 年 3—6 月盯教务处和基础学部通知。</li></ul></div></article></div></details></section>
+<section class="appendix" id="calculator" data-search-item data-keywords="GPA JD XF 绩点 加权 学分 计算器 试算" tabindex="-1">
+  <h2 class="sec item-title">绩点与学分加权试算</h2>
+  <div class="calc">
+    <p>按《上海理工大学全日制本科生学籍管理办法》（上理工〔2026〕92号）第十九条：只算主修专业课程，辅修、微专业课程不计入；官方表按整数百分制给分，小数成绩请以教务系统为准。</p><p class="cite">依据 <a href="#source-xueji">上海理工大学全日制本科生学籍管理办法（上理工〔2026〕92号）</a></p>
+    <form id="gpa-form" data-gpa="{&quot;bands&quot;: [{&quot;min&quot;: 0, &quot;max&quot;: 59, &quot;points&quot;: 0}, {&quot;min&quot;: 60, &quot;max&quot;: 60, &quot;points&quot;: 1.0}, {&quot;min&quot;: 61, &quot;max&quot;: 69, &quot;points&quot;: 1.5}, {&quot;min&quot;: 70, &quot;max&quot;: 74, &quot;points&quot;: 2.0}, {&quot;min&quot;: 75, &quot;max&quot;: 79, &quot;points&quot;: 2.5}, {&quot;min&quot;: 80, &quot;max&quot;: 84, &quot;points&quot;: 3.0}, {&quot;min&quot;: 85, &quot;max&quot;: 89, &quot;points&quot;: 3.5}, {&quot;min&quot;: 90, &quot;max&quot;: 94, &quot;points&quot;: 4.0}, {&quot;min&quot;: 95, &quot;max&quot;: 100, &quot;points&quot;: 4.5}], &quot;integer_scores&quot;: true}" novalidate>
+      <div class="courses"></div>
+      <div class="row"><button type="button" class="btn" data-add>添加一门课</button></div>
+      <output class="out" aria-live="polite"></output>
+    </form>
+    <template id="course-template"><div class="course-row">
+      <label>课程学分 <input type="number" min="0" step="any" data-credits></label>
+      <label>总评成绩 <input type="number" min="0" max="100" step="any" data-score></label>
+      <button type="button" class="btn" data-remove aria-label="移除这门课程">移除</button>
+    </div></template>
+  </div>
+</section>
+<section id="action-plan" tabindex="-1"><h2 class="sec">终极行动清单</h2><div class="tw" tabindex="0"><table><caption>从今天到分流：一张按时间排的行动清单</caption><thead><tr><th scope="col">时间</th><th scope="col">做什么</th><th scope="col">去哪办</th></tr></thead><tbody><tr><td>现在—2027-01-10</td><td>核对每门课考试时间，完成期末复习</td><td>教务管理系统</td></tr><tr><td>第16—17周（约12/21—1/3）</td><td>选下学期课程；要重修的同学办理重修选课</td><td>教务管理系统</td></tr><tr><td>2027-01-11—01-24</td><td>期末考试周</td><td>按教务系统安排</td></tr><tr><td>2027-01-25—02-21</td><td>寒假；查成绩，准备补考或缓考</td><td>教务系统、开课学院</td></tr><tr><td>2027-02-22</td><td>春季学期开学，按校历注册</td><td>所在学院</td></tr><tr><td>2027-03—06</td><td>关注转专业方案；了解 22 个专业，准备分流志愿</td><td>教务处、基础学部</td></tr><tr><td>2027-06-14—06-27</td><td>春季考试周</td><td>教务系统</td></tr><tr><td>2027-06-28—07-11</td><td>短学期，大类分流</td><td>教务处、基础学部</td></tr></tbody></table></div></section>
+<section class="appendix" id="sources" tabindex="-1"><h2 class="sec">事实来源</h2><ol class="source-list"><li id="source-shouce"><a href="https://jwc.usst.edu.cn/2026/0909/c10348a370207/page.htm">上海理工大学本科学生手册（2026）</a><span class="source-scope">2026 年 9 月发布，共 320 页；含学籍、课程考核、考试纪律、奖学金、收费、学业指南和办事流程</span></li><li id="source-xueji"><a href="https://jwc.usst.edu.cn/2013/1015/c10350a220953/page.htm">上海理工大学全日制本科生学籍管理办法（上理工〔2026〕92号）</a><span class="source-scope">2026 年 7 月 13 日印发，2026 年 9 月 1 日起施行，适用全体在校本科生</span></li><li id="source-kaohe"><a href="https://jwc.usst.edu.cn/2026/0302/c10350a356551/page.htm">上海理工大学全日制本科生课程考核管理办法（上理工教〔2025〕11号）</a><span class="source-scope">2025 年 9 月 1 日起施行；含缓考、补考、重修、免听、免修</span></li><li id="source-huankao"><a href="https://jwc.usst.edu.cn/2023/1211/c10350a312964/page.htm">关于全日制本科生缓考申请的补充规定</a><span class="source-scope">教务处 2023 年 12 月 11 日发布；细化缓考条件与证明材料</span></li><li id="source-fenliu"><a href="https://jwc.usst.edu.cn/_upload/article/files/2f/a2/73d04a784c79bcf5da73bfb7f97c/06c69992-2a17-4155-8895-32f05451ecce.pdf">上海理工大学全日制本科生大类分流实施办法（上理工〔2020〕176号）</a><span class="source-scope">2020 级学生起执行；规定综合成绩算法、志愿填报和分流程序</span></li><li id="source-zhuanzhuanye"><a href="https://jiankang.usst.edu.cn/2026/0319/c17920a357728/page.htm">上海理工大学全日制本科生转专业实施细则（上理工教〔2025〕14号）</a><span class="source-scope">2025 年 9 月 1 日起施行；规定转专业条件、计划、程序和学费</span></li><li id="source-xuewei"><a href="https://xxgk.usst.edu.cn/2018/1016/c8846a164039/page.htm">上海理工大学全日制本科毕业生授予学士学位管理办法（上理工〔2017〕129号）</a><span class="source-scope">现行学位授予办法；累计平均绩点 1.80 为基本门槛</span></li><li id="source-zhaosheng"><a href="https://xxgk.usst.edu.cn/2026/1030/c8671a373442/page.htm">上海理工大学2026年秋季高考招生章程</a><span class="source-scope">2026 年 5 月发布；含大类涵盖专业、学费和分流说明</span></li><li id="source-xiaoli"><a href="https://jwc.usst.edu.cn/2026/0603/c10386a363057/page.htm">上海理工大学2026—2027学年校历</a><span class="source-scope">教务处 2026 年 6 月 3 日发布；含短学期、考试周、寒暑假日期</span></li><li id="source-xuanke"><a href="https://jwc.usst.edu.cn/2026/1019/c10239a372483/page.htm">关于做好2026—2027学年第二学期本科教学任务落实、排课和选课工作的通知</a><span class="source-scope">教务处 2026 年 10 月 19 日发布；第二学期第 15 周发布课表，第 16—17 周选课</span></li><li id="source-jichuzhuan"><a href="http://jcxb.usst.edu.cn/2026/0317/c18132a363931/page.htm">基础学院2026年本科生转专业实施方案</a><span class="source-scope">2026 年 3 月发布，面向 2025 级；仅作往期示例，2026 级以 2027 年方案为准</span></li><li id="source-jichuwenjian"><a href="https://jcxb.usst.edu.cn/2026/1023/c18199a372828/page.htm">基础学部2026年学部行政文件</a><span class="source-scope">含《一年级本科生综合表现评定办法》《一年级本科生优秀学生奖学金评定办法》；部分内容仅校内网络可访问</span></li><li id="source-jwc"><a href="https://jwc.usst.edu.cn/">上海理工大学教务处</a><span class="source-scope">规章、通知、专业介绍、办事指南的发布入口</span></li><li id="source-bksy"><a href="https://bksy.usst.edu.cn/">上海理工大学本科生院</a><span class="source-scope">本科教学通知与办事指南</span></li><li id="source-zhaoban"><a href="https://zhaoban.usst.edu.cn/">上海理工大学本科招生网</a><span class="source-scope">招生专业目录、大类介绍、录取分数</span></li><li id="source-xxgk"><a href="https://xxgk.usst.edu.cn/">上海理工大学信息公开网</a><span class="source-scope">学校文件、学位、收费、学生事务等公开信息</span></li><li id="source-library"><a href="https://library.usst.edu.cn/">上海理工大学图书馆</a><span class="source-scope">馆藏查询、数据库、借阅与研讨间</span></li><li id="source-yiwang"><a href="https://1906home.usst.edu.cn/">上海理工大学一网畅学</a><span class="source-scope">在线课程与教学资源平台</span></li><li id="source-netguide"><a href="https://net.usst.edu.cn/2021/0903/c6850a253554/page.htm">上海理工大学学生网络信息服务快速指南（v2.1）</a><span class="source-scope">一网通办、校园邮箱、统一身份认证的初始密码与咨询电话</span></li></ol></section>
+      <footer class="foot"><b>上海理工大学</b> ｜ 大学信息差大白话手册</footer>
+    </div>
+  </main>
+  <div id="searchBox">
+    <label for="searchInput" class="sr-only">搜索手册</label>
+    <input id="searchInput" type="search" placeholder="搜索手册…（Ctrl+K）" autocomplete="off" aria-controls="searchResults" aria-expanded="false">
+    <ul id="searchResults" aria-label="搜索结果"></ul>
+    <div id="searchHint">Esc 关闭 · ↑↓ 选择 · 回车跳转</div>
+    <span id="search-status" class="sr-only" role="status"></span>
+  </div>
+  <button id="topBtn" type="button" title="回到顶部" aria-label="回到顶部" tabindex="-1">↑</button>
+  <div id="toast" role="status"></div>
+  <script>
+
+    const search = document.getElementById('searchInput');
+    const searchBox = document.getElementById('searchBox');
+    const panel = document.getElementById('searchResults');
+    const status = document.getElementById('search-status');
+    const nav = document.getElementById('nav');
+    const aside = document.getElementById('sidebar');
+    const navToggle = document.querySelector('#topbar .burger');
+    const backdrop = document.getElementById('backdrop');
+    const mobile = matchMedia('(max-width: 960px)');
+    const progress = document.getElementById('progress');
+    const topButton = document.getElementById('topBtn');
+    const toast = document.getElementById('toast');
+    const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+    const targets = Array.from(document.querySelectorAll('main [data-search-item], main #links, main #glossary, main #action-plan, main #sources'));
+    const normalize = value => value.normalize('NFKC').toLocaleLowerCase();
+
+    const entries = targets.map(target => {
+      const section = target.closest('section');
+      const title = target.querySelector('.item-title, h2.sec').textContent;
+      const chapter = section.querySelector('h2').textContent;
+      const lines = Array.from(target.querySelectorAll('p:not(.cite,.status), li, td'), node => node.textContent.trim());
+      return {target, title, chapter, lines, titleKey: normalize(title),
+              bodyKey: normalize(lines.join(' ')),
+              keywords: normalize(target.dataset.keywords || ''),
+              groupKeywords: normalize(section.dataset.keywords || '')};
+    });
+
+    function relevance(entry, term) {
+      if (entry.titleKey.includes(term)) return 9;
+      if (entry.keywords.includes(term)) return 7;
+      if (entry.bodyKey.includes(term)) return 4;
+      return entry.groupKeywords.includes(term) ? 1 : 0;
+    }
+
+    function highlightText(node, value, terms, limit) {
+      const normalized = normalize(value);
+      const term = normalized.length === value.length && terms.find(word => normalized.includes(word));
+      const match = term ? normalized.indexOf(term) : -1;
+      const start = limit === undefined ? 0 : Math.max(0, match - 24);
+      const end = limit === undefined ? value.length : Math.min(value.length, start + limit);
+      const prefix = start ? '…' : '';
+      const suffix = end < value.length ? '…' : '';
+      if (!term || match + term.length > end) {
+        node.textContent = prefix + value.slice(start, end) + suffix;
+        return;
+      }
+      const highlight = document.createElement('mark');
+      highlight.className = 'hit';
+      highlight.textContent = value.slice(match, match + term.length);
+      node.append(prefix + value.slice(start, match), highlight, value.slice(match + term.length, end) + suffix);
+    }
+
+    function closeSearch() {
+      panel.classList.remove('show');
+      search.setAttribute('aria-expanded', 'false');
+    }
+
+    function showResults() {
+      const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+      panel.replaceChildren();
+      if (!terms.length) {
+        closeSearch();
+        return;
+      }
+      const hits = entries.map(entry => ({entry, scores: terms.map(term => relevance(entry, term))}))
+        .filter(hit => hit.scores.every(Boolean))
+        .map(({entry, scores}) => ({entry, score: scores.reduce((sum, value) => sum + value, 0)}))
+        .sort((a, b) => b.score - a.score);
+      const count = document.createElement('li');
+      count.className = 'rc';
+      count.textContent = hits.length ? '找到 ' + hits.length + ' 条' + (hits.length > 12 ? '，显示前 12 条' : '。')
+        : '没有找到相关条目，请试试其他关键词。';
+      panel.append(count);
+      status.textContent = count.textContent;
+
+      for (const {entry} of hits.slice(0, 12)) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        const title = document.createElement('span');
+        const summary = document.createElement('span');
+        const snippet = entry.lines.find(line => terms.some(term => normalize(line).includes(term))) || entry.lines[0];
+        link.href = '#' + entry.target.id;
+        link.className = 'r';
+        title.className = 'rt';
+        summary.className = 'rs';
+        highlightText(title, entry.title, terms);
+        highlightText(summary, entry.chapter + (snippet ? ' · ' + snippet : ''), terms, 92);
+        link.append(title, summary);
+        item.append(link);
+        panel.append(item);
+      }
+      panel.classList.add('show');
+      search.setAttribute('aria-expanded', 'true');
+    }
+
+    function markDirectory(target, expand = false) {
+      const chapter = target?.closest('main section.chapter');
+      for (const link of links) {
+        const active = target && link.hash.slice(1) === target.id;
+        link.classList.toggle('on', Boolean(active));
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+      if (expand && chapter) {
+        const group = Array.from(nav.querySelectorAll('.navgrp')).find(item => item.dataset.chapter === chapter.id);
+        if (group) group.open = true;
+      }
+    }
+
+    function setDrawer(open, restoreFocus = false) {
+      const visible = mobile.matches && open;
+      aside.classList.toggle('open', visible);
+      aside.inert = mobile.matches && !visible;
+      navToggle.setAttribute('aria-expanded', String(visible));
+      backdrop.classList.toggle('show', visible);
+      document.body.classList.toggle('drawer-open', visible);
+      if (visible) {
+        closeSearch();
+        (nav.querySelector('.on') || nav.querySelector('summary'))?.focus({preventScroll: true});
+      } else if (restoreFocus && mobile.matches) navToggle.focus({preventScroll: true});
+    }
+
+    navToggle.addEventListener('click', () => setDrawer(!aside.classList.contains('open'), true));
+    backdrop.addEventListener('click', () => setDrawer(false, true));
+    mobile.addEventListener('change', () => setDrawer(false));
+    setDrawer(false);
+
+    function openTarget(target) {
+      const block = target.closest('details.block');
+      if (block) block.open = true;
+      markDirectory(target, true);
+    }
+
+    function clearBodyHighlights() {
+      for (const mark of document.querySelectorAll('main mark[data-search-mark]')) {
+        const parent = mark.parentNode;
+        mark.replaceWith(document.createTextNode(mark.textContent));
+        parent.normalize();
+      }
+    }
+
+    function highlightBody(target) {
+      clearBodyHighlights();
+      const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+      const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (!node.parentElement.closest('button, .cite') && terms.some(term => normalize(node.nodeValue).includes(term))) {
+          nodes.push(node);
+        }
+      }
+      for (const node of nodes.slice(0, 80)) {
+        const fragment = document.createDocumentFragment();
+        highlightText(fragment, node.nodeValue, terms);
+        fragment.querySelector('mark')?.setAttribute('data-search-mark', '');
+        node.replaceWith(fragment);
+      }
+    }
+
+    function jump(event) {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target) return;
+      openTarget(target);
+      if (event.currentTarget === panel) highlightBody(target);
+      if (aside.classList.contains('open')) setDrawer(false);
+      closeSearch();
+      requestAnimationFrame(() => target.focus({preventScroll: true}));
+    }
+
+    nav.addEventListener('click', jump);
+    panel.addEventListener('click', jump);
+    search.addEventListener('input', () => {
+      clearBodyHighlights();
+      showResults();
+    });
+    search.addEventListener('focus', showResults);
+    searchBox.addEventListener('keydown', event => {
+      if (event.isComposing) return;
+      if (event.key === 'Escape') {
+        search.value = '';
+        closeSearch();
+        search.blur();
+        return;
+      }
+      const results = Array.from(panel.querySelectorAll('a.r'));
+      if (!results.length || !panel.classList.contains('show')) return;
+      if (event.key === 'Enter' && event.target === search) {
+        event.preventDefault();
+        results[0].click();
+      }
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const current = results.indexOf(document.activeElement);
+        const next = current < 0 ? (event.key === 'ArrowDown' ? 0 : results.length - 1)
+          : current + (event.key === 'ArrowDown' ? 1 : -1);
+        if (next < 0) search.focus();
+        else results[Math.min(next, results.length - 1)].focus();
+      }
+    });
+    document.addEventListener('pointerdown', event => {
+      if (!searchBox.contains(event.target)) closeSearch();
+    });
+    document.addEventListener('keydown', event => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setDrawer(false);
+        search.focus();
+        search.select();
+      } else if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.target.closest?.('input, textarea, [contenteditable]')) {
+        event.preventDefault();
+        setDrawer(false);
+        search.focus();
+      } else if (event.key === 'Escape' && aside.classList.contains('open')) {
+        setDrawer(false, true);
+      }
+    });
+
+    let scrollFrame = 0;
+    function updateReadingPosition() {
+      const root = document.documentElement;
+      const remaining = root.scrollHeight - root.clientHeight;
+      progress.style.width = (remaining > 0 ? Math.min(100, root.scrollTop / remaining * 100) : 0) + '%';
+      topButton.classList.toggle('show', window.scrollY > 600);
+      topButton.tabIndex = window.scrollY > 600 ? 0 : -1;
+      const line = mobile.matches ? 140 : 105;
+      let current;
+      for (const target of targets) {
+        if (!target.getClientRects().length) continue;
+        if (target.getBoundingClientRect().top > line) break;
+        current = target;
+      }
+      markDirectory(current);
+      scrollFrame = 0;
+    }
+
+    function followHash() {
+      const node = document.getElementById(location.hash.slice(1));
+      const target = node?.closest('[data-search-item], main section:not(.chapter)');
+      if (target) {
+        const collapsed = target.closest('details.block:not([open])');
+        openTarget(target);
+        if (collapsed) target.scrollIntoView();
+      } else updateReadingPosition();
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateReadingPosition);
+    }, {passive: true});
+    window.addEventListener('hashchange', followHash);
+    topButton.addEventListener('click', () => window.scrollTo(0, 0));
+    updateReadingPosition();
+    followHash();
+
+    let toastTimer;
+    for (const target of targets.filter(item => item.matches('article'))) {
+      const copy = document.createElement('button');
+      copy.type = 'button';
+      copy.className = 'cpy';
+      copy.setAttribute('aria-label', '复制本节链接');
+      copy.title = '复制本节链接';
+      copy.textContent = '↗';
+      copy.addEventListener('click', async () => {
+        const url = new URL(location.href);
+        url.hash = target.id;
+        try {
+          await navigator.clipboard.writeText(url.href);
+          toast.textContent = '已复制本节链接';
+        } catch {
+          window.history.replaceState(null, '', url.href);
+          toast.textContent = '已定位本节，可复制地址栏链接';
+        }
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1700);
+      });
+      target.querySelector('h3.sec').append(copy);
+    }
+
+    const calculator = document.getElementById('gpa-form');
+    if (calculator) {
+      const rules = JSON.parse(calculator.dataset.gpa);
+      const courses = calculator.querySelector('.courses');
+      const output = calculator.querySelector('output');
+      const rowTemplate = document.getElementById('course-template');
+
+      function calculate() {
+        let creditsTotal = 0;
+        let gradeTotal = 0;
+        let scoreTotal = 0;
+        let unmatched = 0;
+        for (const row of courses.querySelectorAll('.course-row')) {
+          const credits = row.querySelector('[data-credits]').valueAsNumber;
+          const score = row.querySelector('[data-score]').valueAsNumber;
+          if (Number.isNaN(credits) && Number.isNaN(score)) continue;
+          const band = rules.bands.find(item => score >= item.min && score <= item.max);
+          if (!(credits > 0) || !band || (rules.integer_scores && !Number.isInteger(score))) {
+            unmatched++;
+            continue;
+          }
+          creditsTotal += credits;
+          gradeTotal += credits * band.points;
+          scoreTotal += credits * score;
+        }
+        if (unmatched) {
+          output.textContent = `有 ${unmatched} 行未填完整或超出已核实的成绩区间，请核对后计算。`;
+        } else if (creditsTotal) {
+          output.textContent = `平均绩点 ${ (gradeTotal / creditsTotal).toFixed(2) } · 学分加权成绩 ${ (scoreTotal / creditsTotal).toFixed(2) } · ${creditsTotal} 学分`;
+        } else {
+          output.textContent = '填写课程学分和百分制总评成绩。';
+        }
+      }
+
+      function addCourse(focus = false) {
+        courses.append(rowTemplate.content.cloneNode(true));
+        const row = courses.lastElementChild;
+        if (rules.integer_scores) row.querySelector('[data-score]').step = '1';
+        if (focus) row.querySelector('input').focus();
+      }
+
+      calculator.addEventListener('submit', event => event.preventDefault());
+      calculator.addEventListener('input', calculate);
+      calculator.addEventListener('click', event => {
+        if (event.target.closest('[data-add]')) addCourse(true);
+        const remove = event.target.closest('[data-remove]');
+        if (remove) {
+          remove.closest('.course-row').remove();
+          if (!courses.children.length) addCourse();
+          calculate();
+        }
+      });
+      addCourse();
+      addCourse();
+      calculate();
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>浙江大学 · 大学信息差大白话手册</title>
+  <style>
+/* 改编自《大学信息差大白话手册》v8.1，布局与样式取自作者原版。 */
+:root{
+  --ink:#1b2231; --ink-strong:#10141f;
+  --paper:#f6f4ef; --paper-2:#efede6;
+  --navy:#0d1220; --navy-2:#161e33; --navy-3:#1f2942;
+  --gold:#b8912e; --gold-deep:#8a6d1a; --gold-bright:#e3c56b; --gold-soft:#f4ecd4;
+  --line:#e2ddd0; --line-2:#d5cfc0; --muted:#6e7382;
+  --warn:#b3401f; --ok:#2e7d4f;
+  --r-lg:14px; --r-md:12px; --r-sm:8px;
+  --shadow-1:0 1px 2px rgba(18,23,38,.05),0 2px 10px rgba(18,23,38,.05);
+  --shadow-2:0 2px 6px rgba(18,23,38,.07),0 12px 32px rgba(18,23,38,.09);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --sans:"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  --mono:"Cascadia Code",Consolas,"JetBrains Mono","Microsoft YaHei",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);
+     line-height:1.92;font-size:15.5px;
+     font-feature-settings:"tnum";text-rendering:optimizeLegibility;
+     -webkit-font-smoothing:antialiased}
+::selection{background:var(--gold-bright);color:var(--ink-strong)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#c9c2b2;border-radius:8px;border:2px solid var(--paper)}
+::-webkit-scrollbar-thumb:hover{background:#b3ab97}
+aside ::-webkit-scrollbar-thumb{background:#2c3650;border-color:var(--navy)}
+
+/* ---------- 阅读进度 ---------- */
+#progress{position:fixed;top:0;left:0;height:2.5px;width:0;z-index:99;
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold-bright));
+  box-shadow:0 0 8px rgba(227,197,107,.5)}
+
+/* ---------- 侧边导航 ---------- */
+aside{position:fixed;top:0;left:0;bottom:0;width:300px;background:var(--navy);color:#c6cbd8;
+  overflow-y:auto;padding:26px 18px 44px;z-index:50;
+  border-right:1px solid rgba(255,255,255,.04)}
+aside h1{color:#f4f2ea;font-size:20px;line-height:1.4;letter-spacing:.5px;font-weight:700}
+aside h1 b{color:var(--gold-bright)}
+aside .sub{font-size:11.5px;color:#7e8598;margin:8px 0 16px;padding-bottom:14px;
+  border-bottom:1px solid #1e2639;letter-spacing:2px}
+aside nav a{position:relative;display:block;color:#a7aec0;text-decoration:none;font-size:13px;
+  padding:5.5px 11px;border-radius:var(--r-sm);transition:color .25s var(--ease),background .25s var(--ease),padding .25s var(--ease)}
+aside nav a::before{content:"";position:absolute;left:0;top:20%;bottom:20%;width:2.5px;border-radius:2px;
+  background:var(--gold-bright);transform:scaleY(0);transition:transform .3s var(--ease)}
+aside nav a:hover{color:#fff;background:var(--navy-2);padding-left:14px}
+aside nav a.on{color:var(--gold-bright);background:var(--navy-2);font-weight:600;padding-left:15px}
+aside nav a.on::before{transform:scaleY(1)}
+aside .grp{font-size:10.5px;color:#5e667c;letter-spacing:3px;margin:16px 0 5px;padding-left:11px;font-weight:600}
+aside .brand{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:13px;border-bottom:1px solid #1e2639}
+aside .brand img{width:46px;height:44px;background:#fff;border-radius:50%;padding:3px;flex:none}
+aside .brand .bt{font-size:14px;color:#f4f2ea;letter-spacing:1.5px;line-height:1.5;font-weight:600}
+aside .brand .bt span{font-size:11px;color:#7e8598;font-weight:400;letter-spacing:.5px}
+
+/* ---------- 主区 ---------- */
+main{margin-left:300px;padding:0 0 90px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 44px}
+
+/* ---------- 免责声明 ---------- */
+.disclaimer{background:#fdf6ec;border:1px solid #eccf9f;border-left:4px solid #cf8a1a;border-radius:var(--r-md);
+  padding:16px 22px;margin:26px 0 0;font-size:13px;color:#5c4a26;line-height:1.85}
+.disclaimer b.t{color:#9c6207;font-size:14.5px;display:block;margin-bottom:2px}
+.disclaimer ol{margin:8px 0 0 18px}
+.disclaimer li{margin:4px 0}
+
+/* ---------- 门厅 Hero ---------- */
+header.hero{position:relative;color:#f2f1ea;overflow:hidden;
+  background:radial-gradient(1100px 460px at 82% -10%,#26304f 0%,transparent 62%),
+             linear-gradient(160deg,var(--navy) 0%,#131a2c 58%,#0d1220 100%);
+  padding:64px 0 40px;margin-bottom:52px;border-bottom:1px solid rgba(227,197,107,.18)}
+header.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:
+   radial-gradient(420px 200px at 12% 112%,rgba(227,197,107,.10),transparent 70%),
+   repeating-linear-gradient(0deg,transparent 0 47px,rgba(255,255,255,.022) 47px 48px)}
+header.hero>.wrap{position:relative;z-index:1}
+.mast{display:flex;align-items:center;gap:26px}
+.badge{width:92px;height:90px;border-radius:50%;background:#fff;padding:6px;flex:none;
+  box-shadow:0 0 0 5px rgba(227,197,107,.14),0 10px 30px rgba(0,0,0,.4)}
+.sch{font-size:12.5px;letter-spacing:4px;color:var(--gold-bright);margin-bottom:8px;font-weight:600}
+header.hero h2{font-size:clamp(30px,4.2vw,44px);letter-spacing:.5px;line-height:1.22;font-weight:800}
+header.hero h2 b{color:var(--gold-bright)}
+.motto{color:#b9bfd0;font-size:13.5px;margin-top:10px;letter-spacing:1px}
+.hero .meta{margin-top:18px;color:#8b92a6;font-size:12.5px;max-width:760px;line-height:1.8}
+.hero .meta b{color:var(--gold-bright)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);margin-top:30px;
+  border-top:1px solid rgba(255,255,255,.10);border-bottom:1px solid rgba(255,255,255,.10)}
+.stat{text-align:center;padding:18px 8px 15px;border-left:1px solid rgba(255,255,255,.10)}
+.stat:first-child{border-left:none}
+.stat b{display:block;font-size:clamp(24px,2.6vw,32px);color:var(--gold-bright);
+  font-family:var(--mono);font-weight:600;line-height:1.15;letter-spacing:-.5px}
+.stat span{font-size:12px;color:#9aa1b5;letter-spacing:.5px}
+details.log{margin-top:26px;background:rgba(255,255,255,.045);border:1px solid rgba(227,197,107,.22);
+  border-radius:var(--r-md);padding:0;overflow:hidden}
+details.log>summary{cursor:pointer;list-style:none;padding:12px 18px;font-size:13.5px;font-weight:600;
+  color:var(--gold-bright);user-select:none;transition:background .25s}
+details.log>summary::-webkit-details-marker{display:none}
+details.log>summary::before{content:"▸";display:inline-block;margin-right:9px;transition:transform .3s var(--ease)}
+details.log[open]>summary::before{transform:rotate(90deg)}
+details.log>summary:hover{background:rgba(255,255,255,.05)}
+details.log .muted{color:#aab0c2;font-size:12.5px;line-height:1.9;padding:2px 18px 14px;max-width:none}
+details.log .muted b{color:var(--gold-bright)}
+
+/* ---------- 章节与标题 ---------- */
+section{margin:58px 0}
+h3.sec{position:relative;font-size:clamp(19px,2vw,22.5px);font-weight:800;color:var(--ink-strong);
+  margin:0 0 18px;padding:0 0 14px 20px;letter-spacing:.3px;
+  border-bottom:1px solid var(--line-2)}
+h3.sec::before{content:"";position:absolute;left:0;top:5px;bottom:19px;width:5px;border-radius:3px;
+  background:linear-gradient(180deg,var(--gold-bright),var(--gold-deep))}
+h4{font-size:16px;font-weight:700;margin:26px 0 10px;color:#232a3d;letter-spacing:.2px}
+h4::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;
+  background:var(--gold);margin-right:9px;vertical-align:2px;opacity:.85}
+p{margin:11px 0;max-width:76ch}
+.muted{color:var(--muted);font-size:13px;line-height:1.85}
+strong{color:var(--ink-strong);font-weight:650}
+.warn{color:var(--warn);font-weight:600}
+
+/* ---------- 表格 ---------- */
+.tw{margin:14px 0;overflow-x:auto;border-radius:var(--r-md);
+  box-shadow:var(--shadow-1);border:1px solid var(--line);background:#fff}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13.8px;line-height:1.7}
+th{background:#f1eee5;color:#3c4356;padding:10px 14px;text-align:left;font-weight:700;
+  font-size:12.3px;letter-spacing:1px;white-space:nowrap;border-bottom:2px solid #d9d2bf}
+td{padding:9px 14px;border-top:1px solid #efeadf;vertical-align:top;transition:background .2s}
+tr:hover td{background:#faf8f1}
+td b{color:var(--ink-strong)}
+
+/* ---------- 提示卡 ---------- */
+.card{position:relative;background:#fffdf6;border:1px solid #eadfb8;border-left:4px solid var(--gold);
+  border-radius:var(--r-lg);padding:16px 22px;margin:18px 0;box-shadow:var(--shadow-1)}
+.card .t{font-weight:700;color:var(--gold-deep);font-size:14.5px;display:block;margin-bottom:7px;letter-spacing:.5px}
+.card p{margin:6px 0;font-size:14px;line-height:1.85;max-width:none}
+.card b.k{color:var(--gold-deep)}
+
+/* ---------- 折叠板块 ---------- */
+details.block{margin:30px 0;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;
+  box-shadow:var(--shadow-1);overflow:hidden;transition:box-shadow .3s}
+details.block:hover{box-shadow:var(--shadow-2)}
+details.block[open]{box-shadow:var(--shadow-2)}
+details.block>summary{cursor:pointer;list-style:none;padding:17px 24px;font-size:17px;font-weight:700;
+  background:linear-gradient(90deg,#f2eee1,#fffdf8 62%);color:var(--ink-strong);user-select:none;
+  display:flex;align-items:center;transition:background .25s}
+details.block>summary:hover{background:linear-gradient(90deg,#ede8d6,#fbf8ef 62%)}
+details.block>summary::-webkit-details-marker{display:none}
+details.block>summary::before{content:"";width:9px;height:9px;margin-right:13px;flex:none;
+  border-right:2.2px solid var(--gold-deep);border-bottom:2.2px solid var(--gold-deep);
+  transform:rotate(-45deg);transition:transform .3s var(--ease)}
+details.block[open]>summary::before{transform:rotate(45deg);margin-top:-4px}
+details.block>.inner{padding:6px 30px 24px;animation:detailsIn .45s var(--ease)}
+@keyframes detailsIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ---------- 链接 ---------- */
+a{color:var(--gold-deep);text-decoration:none;
+  background:linear-gradient(var(--gold),var(--gold)) left 100%/0 1.5px no-repeat;
+  transition:background-size .3s var(--ease),color .2s}
+a:hover{color:#6b5310;background-size:100% 1.5px}
+
+/* ---------- 回到顶部 ---------- */
+#topBtn{position:fixed;right:28px;bottom:28px;width:46px;height:46px;border:none;border-radius:50%;
+  background:var(--gold-bright);color:var(--ink-strong);font-size:18px;cursor:pointer;opacity:0;
+  pointer-events:none;transition:.35s var(--ease);box-shadow:0 6px 20px rgba(0,0,0,.28);z-index:60;
+  transform:translateY(8px)}
+#topBtn.show{opacity:1;pointer-events:auto;transform:none}
+#topBtn:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.32)}
+#topBtn:active{transform:translateY(-1px) scale(.96)}
+
+/* ---------- 搜索 ---------- */
+#searchBox{position:fixed;top:14px;right:26px;z-index:90;width:min(400px,90vw)}
+#searchBox input{width:100%;padding:10px 18px;border-radius:999px;border:1px solid rgba(227,197,107,.4);
+  background:rgba(13,18,32,.92);backdrop-filter:blur(8px);color:#ece9dd;font-size:13.5px;outline:none;
+  box-shadow:0 4px 18px rgba(0,0,0,.35);transition:border .25s,box-shadow .25s}
+#searchBox input::placeholder{color:#788096}
+#searchBox input:focus{border-color:var(--gold-bright);box-shadow:0 4px 22px rgba(227,197,107,.25)}
+#searchResults{display:none;margin-top:8px;background:#fffdf9;border:1px solid var(--line);
+  border-radius:var(--r-md);max-height:62vh;overflow-y:auto;box-shadow:var(--shadow-2)}
+#searchResults.show{display:block}
+#searchResults .r{padding:11px 16px;cursor:pointer;border-bottom:1px solid #f1ede2;transition:background .15s}
+#searchResults .r:last-child{border-bottom:none}
+#searchResults .r:hover,#searchResults .r.sel{background:var(--gold-soft)}
+#searchResults .rt{font-weight:700;font-size:13.5px;color:var(--ink-strong)}
+#searchResults .rs{font-size:12.5px;color:#5c6270;margin-top:2px;line-height:1.55}
+#searchResults .rs b{color:var(--gold-deep)}
+mark.hit{background:#ffe08a;color:#4c3b08;padding:0 2px;border-radius:3px}
+#searchHint{font-size:10.5px;color:#788096;margin-top:5px;text-align:right}
+
+/* ---------- 页脚 ---------- */
+footer.foot{margin-top:60px;padding:30px 0 6px;border-top:1px solid var(--line-2);text-align:center;
+  color:var(--muted);font-size:13px;letter-spacing:3px}
+footer.foot b{color:var(--gold-deep)}
+
+@media (max-width:1120px){.wrap{padding:0 30px}}
+@media (max-width:960px){
+  aside{position:static;width:auto;height:auto;border-right:none;border-bottom:1px solid #1e2639;
+    padding:20px 18px 18px}
+  aside nav{columns:2;column-gap:14px}
+  aside nav a{break-inside:avoid}
+  aside .grp{break-inside:avoid}
+  main{margin-left:0}
+  header.hero{padding:44px 0 32px}
+  .stats{grid-template-columns:repeat(2,1fr);border:none}
+  .stat{border:1px solid rgba(255,255,255,.08);border-radius:var(--r-md);margin-top:10px;
+    background:rgba(255,255,255,.035)}
+  .stat:nth-child(odd){border-left:1px solid rgba(255,255,255,.08)}
+  .stat:last-child{grid-column:1/-1}
+  .badge{width:74px;height:72px}
+  #searchBox{top:10px;right:12px;width:min(300px,62vw)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  body{font-size:14.5px}
+  aside nav{columns:1}
+  .mast{gap:16px}
+  .sch{font-size:11px;letter-spacing:2px}
+  details.block>.inner{padding:4px 16px 18px}
+  .card{padding:13px 15px}
+  #topBtn{right:16px;bottom:16px}
+}
+@media print{
+  aside,#topBtn,#progress,#searchBox{display:none}
+  main{margin:0}
+  details.block{page-break-inside:avoid}
+  header.hero{background:var(--navy);-webkit-print-color-adjust:exact}
+}
+
+/* D3 表格首列吸附（separate 才能让 sticky 生效） */
+.tw table{border-collapse:separate;border-spacing:0}
+.tw td:first-child,.tw th:first-child{position:sticky;left:0;z-index:1}
+.tw th:first-child{background:#f1eee5}
+.tw td:first-child{background:#fff;box-shadow:inset -1px 0 0 #efeadf}
+.tw tr:hover td:first-child{background:#faf8f1}
+
+h3.sec{padding-right:44px}
+.cpy{position:absolute;right:0;top:-3px;width:30px;height:30px;border:1px solid var(--line-2);
+  border-radius:8px;background:#fff;color:var(--muted);cursor:pointer;font-size:13px;opacity:0;
+  transition:opacity .25s,color .2s,border-color .2s;display:inline-flex;align-items:center;justify-content:center}
+h3.sec:hover .cpy,.cpy:focus-visible{opacity:1}
+.cpy:hover{color:var(--gold-deep);border-color:var(--gold)}
+#toast{position:fixed;bottom:34px;left:50%;transform:translate(-50%,14px);background:var(--ink-strong);
+  color:#f2efe4;font-size:13px;padding:9px 18px;border-radius:999px;opacity:0;pointer-events:none;
+  transition:.3s var(--ease);z-index:98;letter-spacing:.5px}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+/* D5 搜索结果计数 */
+#searchResults .rc{font-size:11px;color:var(--muted);padding:8px 16px 2px;letter-spacing:1px}
+/* D1 移动端抽屉导航 */
+#topbar{display:none;position:fixed;top:0;left:0;right:0;height:50px;z-index:96;background:var(--navy);
+  color:#f0eee4;align-items:center;gap:11px;padding:0 13px;border-bottom:1px solid #1e2639}
+#topbar .burger{width:38px;height:38px;border:none;border-radius:8px;background:transparent;color:inherit;
+  font-size:19px;cursor:pointer;transition:background .2s}
+#topbar .burger:hover{background:var(--navy-2)}
+#topbar .tt{font-size:13.5px;font-weight:700;letter-spacing:1px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#topbar .vv{font-size:10.5px;color:#7e8598;white-space:nowrap}
+#backdrop{position:fixed;inset:0;background:rgba(8,12,22,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:94}
+#backdrop.show{opacity:1;pointer-events:auto}
+@media (max-width:960px){
+  #topbar{display:flex}
+  aside{position:fixed;top:0;left:0;bottom:0;width:min(320px,85vw);height:auto;
+    transform:translateX(-103%);transition:transform .4s var(--ease);z-index:95;
+    box-shadow:0 0 60px rgba(0,0,0,.5)}
+  aside.open{transform:none}
+  main{margin-top:50px}
+  #searchBox{top:58px}
+}
+
+.calc{background:#fffdf6;border:1px solid #eadfb8;border-radius:var(--r-lg);padding:18px 22px;
+  margin:18px 0;box-shadow:var(--shadow-1)}
+.calc .ct{font-weight:700;color:var(--gold-deep);font-size:14.5px;display:block;margin-bottom:12px;letter-spacing:.5px}
+.calc .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:7px 14px}
+.calc label{display:flex;align-items:center;gap:7px;font-size:13px;color:#3c4356;cursor:pointer;user-select:none}
+.calc input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;flex:none}
+.calc input[type=number],.calc select{width:76px;padding:4px 8px;border:1px solid var(--line-2);
+  border-radius:8px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}
+.calc input[type=number]:focus,.calc select:focus{outline:none;border-color:var(--gold)}
+.calc .row{display:flex;align-items:center;gap:8px;font-size:13px;color:#3c4356;margin:7px 0;flex-wrap:wrap}
+.calc .out{margin-top:14px;padding:13px 16px;background:var(--navy);color:#f0eee4;border-radius:var(--r-md);
+  display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;font-family:var(--mono)}
+.calc .out b{font-size:24px;color:var(--gold-bright);font-weight:600;line-height:1.1}
+.calc .out .lb{font-size:11.5px;color:#8b92a6;font-family:var(--sans);display:block;margin-top:2px}
+.calc .out .st{font-size:12.5px;font-family:var(--sans);width:100%}
+.calc .out .good{color:#8fe0ae}.calc .out .bad{color:#ffa488}
+.calc .hint{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.75}
+
+.calc .btn{border:1px solid var(--line-2);background:#fff;border-radius:8px;padding:5px 14px;
+  font:inherit;font-size:12.5px;color:#3c4356;cursor:pointer;transition:.2s}
+.calc .btn:hover{border-color:var(--gold);color:var(--gold-deep)}
+
+/* 通用手册的结构与响应式补充。 */
+html{scroll-padding-top:18px}
+button,input{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:8px;top:6px;z-index:110;background:#fff;padding:5px 10px;transform:translateY(-145%)}
+.skip:focus{transform:none}
+.rail-title{color:#f4f2ea;font-size:20px;line-height:1.4;letter-spacing:.5px;font-weight:700}
+.rail-title b{color:var(--gold-bright)}
+aside .brand .bt span{display:block}
+aside .brand .bt span:empty{display:none}
+.navgrp{border:0}
+.navgrp>.grp{list-style:none}
+.navgrp>.grp::-webkit-details-marker{display:none}
+.navgrp:not([open])>.grp::after{transform:rotate(-90deg)}
+#nav ul,#searchResults{list-style:none}
+#nav a.numbered{display:grid;grid-template-columns:1.42rem minmax(0,1fr);gap:.35rem}
+.nav-number{font-variant-numeric:tabular-nums;color:inherit}
+.nav-tools{margin:7px 0}
+header.hero h1{font-size:clamp(30px,4.2vw,44px);letter-spacing:.5px;line-height:1.22;font-weight:800}
+header.hero h1 b{color:var(--gold-bright)}
+.mast .sch,.mast .motto{max-width:none}
+.hero .stats{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr))}
+.disclaimer .t{padding-right:min(410px,42%)}
+.chapter{margin:30px 0}
+details.block>summary h2{font:inherit;color:inherit}
+details.block>.inner{animation:none}
+.entry{margin:30px 0 34px;overflow-wrap:anywhere}
+.entry:first-child{margin-top:18px}
+.entry:last-child{margin-bottom:13px}
+.entry:focus,.appendix:focus{outline:none}
+.entry:target h3.sec{border-color:var(--gold)}
+.article-number{color:var(--gold-deep);font-family:var(--mono);font-size:.9em;margin-right:.65em}
+.card ul{padding-left:1.3rem}
+.cite,.status,.source-scope{font-size:12.5px;color:var(--muted)}
+.status{color:var(--gold-deep);font-weight:700;margin-bottom:5px}
+.source-list{padding-left:1.6rem}
+.source-list li{margin-bottom:.7rem}
+.source-list li:target{background:var(--gold-soft);border-radius:var(--r-sm)}
+.source-scope{display:block}
+h2.sec{position:relative;font-size:clamp(19px,2vw,22.5px);font-weight:800;color:var(--ink-strong);margin:0 0 18px;padding:0 0 14px 20px;border-bottom:1px solid var(--line-2)}
+h2.sec::before{content:"";position:absolute;left:0;top:5px;bottom:19px;width:5px;border-radius:3px;background:linear-gradient(180deg,var(--gold-bright),var(--gold-deep))}
+.tw table caption{text-align:left;padding:9px 14px;font-weight:700}
+#searchResults .r{display:block}
+#searchResults .r:focus{background:var(--gold-soft);outline-offset:-3px}
+#searchResults .rt,#searchResults .rs{display:block}
+#topBtn:not(.show){visibility:hidden}
+#backdrop{border:0}
+.course-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:.5rem;align-items:end;margin:.5rem 0}
+.course-row label{display:grid;gap:.3rem}
+.calc .course-row input{width:100%;min-width:0}
+.calc output{font-size:.86rem}
+@media(max-width:960px){
+  html{scroll-padding-top:112px}
+  aside{visibility:hidden}
+  aside.open{visibility:visible}
+  body.drawer-open #searchBox{visibility:hidden}
+  main{margin-top:106px}
+  #searchBox{top:57px;left:13px;right:13px;width:auto}
+  #searchHint{display:none}
+  #searchBox input{padding:7px 13px}
+  .disclaimer{margin-top:12px;padding:10px 13px}
+  .disclaimer .t{padding-right:0}
+  header.hero{margin-bottom:28px;padding:28px 0 25px}
+  .hero .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:19px}
+  .stat{margin:0;padding:10px 5px}
+  .stat:last-child{grid-column:auto}
+  .stat:last-child:nth-child(odd){grid-column:1/-1}
+  .cpy{opacity:1}
+}
+@media(max-width:390px){
+  .mast .badge{width:52px;height:52px}
+  .course-row{gap:.35rem}
+  .calc{padding:13px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+@media print{
+  #topbar,#backdrop,#toast,.cpy{display:none!important}
+  main{margin:0;padding:0}
+}
+
+  </style>
+</head>
+<body>
+  <div id="progress" aria-hidden="true"></div>
+  <a class="skip" href="#handbook">跳到正文</a>
+  <div id="topbar">
+    <button class="burger" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="打开或关闭目录">☰</button>
+    <span class="tt">大学信息差大白话手册</span>
+    <span class="vv">浙江大学</span>
+  </div>
+  <button type="button" id="backdrop" tabindex="-1" aria-label="关闭目录"></button>
+  <aside id="sidebar">
+    <div class="brand"><div class="bt">浙江大学<span>2026级 · 工科试验班（计算机）</span><span>2026-12-06</span></div></div>
+    <p class="rail-title">大学信息差<br><b>大白话手册</b></p>
+    <nav id="nav" aria-label="手册目录"><ul class="nav-tools"><li><a href="#links">网址总表</a></li><li><a href="#glossary">名词速查表</a></li></ul>
+<details class="navgrp" open data-chapter="now"><summary class="grp">板块一 · 现在先做</summary><ul><li><a class="numbered" href="#winter-exam"><span class="nav-number" aria-hidden="true">01</span><span>冬学期考试与寒假</span></a></li><li><a class="numbered" href="#major-confirm-now"><span class="nav-number" aria-hidden="true">02</span><span>专业确认（现在）</span></a></li><li><a class="numbered" href="#spring"><span class="nav-number" aria-hidden="true">03</span><span>春学期时间</span></a></li><li><a class="numbered" href="#grade-check"><span class="nav-number" aria-hidden="true">04</span><span>成绩核查与补考</span></a></li><li><a class="numbered" href="#student-festival"><span class="nav-number" aria-hidden="true">05</span><span>学生节与元旦</span></a></li></ul></details>
+<details class="navgrp" open data-chapter="major"><summary class="grp">板块二 · 大类与专业</summary><ul><li><a class="numbered" href="#what-is"><span class="nav-number" aria-hidden="true">06</span><span>你所在的大类</span></a></li><li><a class="numbered" href="#three-majors"><span class="nav-number" aria-hidden="true">07</span><span>3 个专业</span></a></li><li><a class="numbered" href="#confirm-rule"><span class="nav-number" aria-hidden="true">08</span><span>专业确认规则</span></a></li><li><a class="numbered" href="#confirm-timeline"><span class="nav-number" aria-hidden="true">09</span><span>专业确认时间线</span></a></li><li><a href="#peiyang">培养方案</a></li><li><a class="numbered" href="#choose"><span class="nav-number" aria-hidden="true">10</span><span>怎么选专业</span></a></li><li><a class="numbered" href="#tuition"><span class="nav-number" aria-hidden="true">11</span><span>学费与住宿费</span></a></li></ul></details>
+<details class="navgrp" open data-chapter="terms"><summary class="grp">板块三 · 学期与绩点</summary><ul><li><a class="numbered" href="#four-terms"><span class="nav-number" aria-hidden="true">12</span><span>四个学期</span></a></li><li><a class="numbered" href="#gpa-table"><span class="nav-number" aria-hidden="true">13</span><span>5.0 绩点换算</span></a></li><li><a class="numbered" href="#gpa-mean"><span class="nav-number" aria-hidden="true">14</span><span>平均绩点与主修绩点</span></a></li><li><a class="numbered" href="#warning"><span class="nav-number" aria-hidden="true">15</span><span>学业预警</span></a></li><li><a class="numbered" href="#years"><span class="nav-number" aria-hidden="true">16</span><span>修业年限与休学</span></a></li><li><a class="numbered" href="#degree"><span class="nav-number" aria-hidden="true">17</span><span>学位条件</span></a></li><li><a class="numbered" href="#graduate"><span class="nav-number" aria-hidden="true">18</span><span>毕业申请</span></a></li></ul></details>
+<details class="navgrp" open data-chapter="exam"><summary class="grp">板块四 · 考试与补考</summary><ul><li><a class="numbered" href="#score-structure"><span class="nav-number" aria-hidden="true">19</span><span>成绩构成</span></a></li><li><a class="numbered" href="#w-q-null"><span class="nav-number" aria-hidden="true">20</span><span>W/Q/无效</span></a></li><li><a class="numbered" href="#huankao"><span class="nav-number" aria-hidden="true">21</span><span>缓考</span></a></li><li><a class="numbered" href="#bukao"><span class="nav-number" aria-hidden="true">22</span><span>补考</span></a></li><li><a class="numbered" href="#chongxiu"><span class="nav-number" aria-hidden="true">23</span><span>重修与免听</span></a></li><li><a class="numbered" href="#cheat"><span class="nav-number" aria-hidden="true">24</span><span>考试违纪</span></a></li></ul></details>
+<details class="navgrp" open data-chapter="transfer"><summary class="grp">板块五 · 转专业</summary><ul><li><a class="numbered" href="#transfer-rule"><span class="nav-number" aria-hidden="true">25</span><span>转专业规则</span></a></li><li><a class="numbered" href="#transfer-process"><span class="nav-number" aria-hidden="true">26</span><span>转专业流程</span></a></li><li><a class="numbered" href="#transfer-cost"><span class="nav-number" aria-hidden="true">27</span><span>转专业之后</span></a></li><li><a href="#transfer-example">学院条件</a></li></ul></details>
+<details class="navgrp" open data-chapter="awards"><summary class="grp">板块六 · 奖助推免</summary><ul><li><a class="numbered" href="#school-scholarship"><span class="nav-number" aria-hidden="true">28</span><span>校设奖学金</span></a></li><li><a class="numbered" href="#national"><span class="nav-number" aria-hidden="true">29</span><span>国家与省级奖学金</span></a></li><li><a class="numbered" href="#honor"><span class="nav-number" aria-hidden="true">30</span><span>荣誉称号</span></a></li><li><a class="numbered" href="#aid"><span class="nav-number" aria-hidden="true">31</span><span>资助与助学贷款</span></a></li><li><a class="numbered" href="#tuimian"><span class="nav-number" aria-hidden="true">32</span><span>推免</span></a></li></ul></details>
+<details class="navgrp" open data-chapter="service"><summary class="grp">板块七 · 办事入口</summary><ul><li><a class="numbered" href="#contacts"><span class="nav-number" aria-hidden="true">33</span><span>常用电话</span></a></li><li><a class="numbered" href="#timetable"><span class="nav-number" aria-hidden="true">34</span><span>上课时间</span></a></li><li><a href="#pending-materials">待补资料</a></li></ul></details>
+<ul class="nav-tools"><li><a href="#calculator">绩点与学分加权试算</a></li><li><a href="#action-plan">行动清单</a></li><li><a href="#sources">资料出处</a></li></ul></nav>
+  </aside>
+  <main id="handbook" tabindex="-1">
+    <div class="wrap">
+      <section class="disclaimer">
+        <b class="t">使用说明（请先阅读）</b>
+        <ol>
+          <li><b>整理依据</b>：手册汇总学校与院系公开文件及本次提供的材料，出处附在对应条目后。</li>
+          <li><b>适用对象</b>：先核对封面上的入学年级、学院与专业。大类招生的学生同时留意本届分流细则。</li>
+          <li><b>办理前核对</b>：选课、分流、评奖和推免等事项，以适用于你的当期通知和本人教务系统为准。</li>
+          <li><b>资料缺口</b>：标为「待确认」的条目附了可继续查找的文件或官方入口。</li>
+          <li><b>分享与复查</b>：分享手册时保留核对日期和原文链接，遇到新通知时可以回到出处核对。</li>
+        </ol>
+      </section>
+    </div>
+    <header class="hero"><div class="wrap"><div class="mast"><div class="names"><p class="sch">浙江大学 · Zhejiang University</p><h1>大学信息差<b>大白话手册</b></h1><p class="motto">2026级 · 工科试验班（计算机）</p></div></div><p class="meta">给 2026 级工科试验班（计算机）新生的离线手册：先处理眼前的事，再讲清三个专业的确认、5.0 绩点、四学期制、补考和转专业。规则都标了出处，没查到的写“待确认”。 · <b>核对日期 2026-12-06</b></p><div class="stats"><div class="stat"><b>7</b><span>主题板块</span></div><div class="stat"><b>37</b><span>手册条目</span></div><div class="stat"><b>18</b><span>资料出处</span></div><div class="stat"><b>3</b><span>待确认条目</span></div></div><details class="log"><summary>核对说明</summary><p class="muted">本次只用浙江大学官网、本科生院、招生网、信息公开网和学院公开通知，未使用知识库内旧资料。2026 年浙大改为小类招生，专业确认口径与 2025 级及以前不同，手册把“2026 口径”和“往期做法”分开写；具体操作以本科生院、求是学院当年通知为准。</p></details></div></header>
+    <div class="wrap">
+      <section id="links" tabindex="-1"><h2 class="sec">网址总表</h2><div class="tw"><table><thead><tr><th scope="col">常用官网与办事入口</th><th scope="col">链接</th></tr></thead><tbody><tr><td>浙江大学本科生院</td><td><a href="https://ugrs.zju.edu.cn/">打开入口</a></td></tr><tr><td>浙江大学求是学院</td><td><a href="http://qsxy.zju.edu.cn/">打开入口</a></td></tr><tr><td>浙江大学本科教学管理信息服务平台</td><td><a href="https://zdbk.zju.edu.cn/">打开入口</a></td></tr><tr><td>学在浙大</td><td><a href="https://course.zju.edu.cn/">打开入口</a></td></tr><tr><td>浙江大学图书馆</td><td><a href="http://libweb.zju.edu.cn/">打开入口</a></td></tr><tr><td>浙江大学新生服务网</td><td><a href="http://regi.zju.edu.cn/home">打开入口</a></td></tr><tr><td>浙江大学信息公开网</td><td><a href="https://www.zju.edu.cn/xxgk/">打开入口</a></td></tr></tbody></table></div></section>
+<section id="glossary" tabindex="-1"><h2 class="sec">名词速查表</h2><div class="tw" tabindex="0"><table><caption>名词速查：浙大的说法先弄懂</caption><thead><tr><th scope="col">名词</th><th scope="col">一句话解释</th></tr></thead><tbody><tr><td>学分</td><td>一门课修完并及格后得到的计量单位；毕业看总学分。</td></tr><tr><td>绩点</td><td>把百分制成绩换算成 0—5.0 的数值，95 分及以上是 5.0。</td></tr><tr><td>平均学分绩点（GPA）</td><td>所有课程按学分加权的平均绩点，奖学金、推免都看它。</td></tr><tr><td>主修课程平均绩点</td><td>只算主修专业课程的平均绩点，推免时权重通常更高。</td></tr><tr><td>长学期</td><td>秋学期、冬学期、春学期、夏学期四个教学段，各自有考试。</td></tr><tr><td>短学期</td><td>暑期开设的实践、实习或补修课程，学分计入春夏学期。</td></tr><tr><td>专业确认</td><td>按大类招生的学生在大类内选定主修专业；2026 级改为小类内任选。</td></tr><tr><td>转专业</td><td>确认专业后换专业；入学 2 年内可跨院系申请，之后一般只能院内转。</td></tr><tr><td>学业预警</td><td>一个长学期学分太低时发的提醒；连续两次会升级为退学警告。</td></tr><tr><td>缓考</td><td>考前申请、批准后延后考试，成绩记 W，不计入绩点。</td></tr><tr><td>补考</td><td>不及格或缺考后的一次补救考试；要在考试周结束后 2 周内申请。</td></tr><tr><td>重修</td><td>重新修读课程并再考；补考仍不过或不安排补考的课就走重修。</td></tr><tr><td>免听</td><td>GPA 3.5 以上可申请不跟班听课，但仍要交作业、参加考核。</td></tr><tr><td>弃修（Q）</td><td>选了课又放弃，成绩记 Q；不能补考。</td></tr><tr><td>缺考（W）</td><td>选了课但没去考，成绩记 W；不能补考，只能重修。</td></tr><tr><td>推免</td><td>推荐优秀应届本科毕业生免试攻读研究生；学业成绩＋素质评价排名。</td></tr><tr><td>竺可桢奖学金</td><td>浙大最高校设奖学金，每年本科生 12 人，通常要先多次拿国奖或一奖。</td></tr></tbody></table></div></section>
+<section class="chapter" id="now" data-keywords="现在 期末 专业确认 寒假 xianzai"><details class="block" open><summary><h2>板块一 · 现在先做什么</h2></summary><div class="inner"><article id="winter-exam" class="entry" data-search-item data-keywords="dongxueqi kaoshi hanjia ks" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">01</span><span class="item-title">冬学期什么时候考试、什么时候放寒假？</span></h3><p>按 2026—2027 学年校历，冬学期从 2026 年 11 月 9 日开始；2027 年 1 月 6 日起全校停课考试，1 月 16 日开始放寒假。每门课的具体考试时间、地点以教务系统里的考试安排为准。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>登录教务系统，核对每门课的考试时间、地点和座位。</li><li>按考试日程倒排复习，高学分课程优先。</li></ul></div><p class="cite">依据 <a href="#source-xiaoli">浙江大学2026—2027学年校历</a></p></article><article id="major-confirm-now" class="entry" data-search-item data-keywords="zyqr zhuanye queren zyqr" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">02</span><span class="item-title">主修专业确认现在到哪一步了？</span></h3><p>2026 年招生章程明确“录取的学生在入学一年内确认主修专业”。2026 级改为小类招生，招生办表示推行“类内专业任选”；工科试验班（计算机）只含计算机科学与技术、软件工程、信息安全 3 个专业。往期 2025 级的确认安排在冬学期（11—12 月），2026 级的具体时间、系统和填报方式以本科生院、求是学院通知为准。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>先看辅导员和求是学院通知，确认本班是第几批、什么时候截止。</li><li>如果系统里还没确认，今天就去找辅导员，不要等截止后补。</li><li>确认前把 3 个专业的培养方案和核心课看一遍。</li></ul></div><p class="cite">依据 <a href="#source-zhaosheng">浙江大学2026年本科招生章程（全文）与招生办答问</a>、<a href="#source-mulu">浙江大学2026年本科生招生专业目录</a>、<a href="#source-qsxy">浙江大学求是学院</a></p></article><article id="spring" class="entry" data-search-item data-keywords="chunxueqi baodao shangke" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">03</span><span class="item-title">春学期什么时候报到、什么时候上课？</span></h3><p>2027 年 2 月 19 日本科生报到注册，2 月 22 日春学期开始上课；春学期考试在 4 月 17—18 日和 4 月 24—25 日，4 月 19 日进入夏学期，6 月 27 日放暑假。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>2 月 19 日前缴清学费、住宿费，否则不能注册。</li><li>报到带学生证或校园卡，不能由他人代注册。</li></ul></div><p class="cite">依据 <a href="#source-xiaoli">浙江大学2026—2027学年校历</a>、<a href="#source-baodao">关于本科生2026—2027学年秋冬学期报到注册的温馨提示</a></p></article><article id="grade-check" class="entry" data-search-item data-keywords="chengji chajuan bukao bk cj" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">04</span><span class="item-title">成绩出来觉得不对，或者挂科了怎么办？</span></h3><p>成绩录入后有 15 个工作日的公示期（不含寒暑假），对成绩有异议要在公示期内向开课单位提交书面核查申请，过期原则上不再受理。课程不及格或记“缺考（W）”的，有一次补考机会；学校统一安排补考的课程，要在考试周结束后 2 周内在教务系统提出补考申请，逾期视为放弃。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>先在教务系统截图保存成绩和课程信息。</li><li>要核查的，在公示期内找开课学院本科教学科。</li><li>要补考的，考试周结束后两周内上系统申请，不要等通知。</li></ul></div><p class="cite">依据 <a href="#source-chengji">浙江大学本科课程成绩评定与管理办法（浙大发本〔2022〕24号）</a></p></article><article id="student-festival" class="entry" data-search-item data-keywords="xueshengjie yuandan xsj" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">05</span><span class="item-title">12 月 31 日学生节、1 月 1 日元旦怎么安排？</span></h3><p>2026 年 12 月 31 日是浙江大学学生节，2027 年 1 月 4 日补 12 月 31 日的课；1 月 1 日元旦放假，调休安排另行通知。学生节前后活动多，但别把 1 月 6 日开始的停课考试忘掉。</p><p class="cite">依据 <a href="#source-xiaoli">浙江大学2026—2027学年校历</a></p></article></div></details></section>
+<section class="chapter" id="major" data-keywords="大类 专业 计算机 专业确认 zy"><details class="block" open><summary><h2>板块二 · 你所在的大类与专业</h2></summary><div class="inner"><article id="what-is" class="entry" data-search-item data-keywords="jisuanji gongke dalei" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">06</span><span class="item-title">“工科试验班（计算机）”是什么？</span></h3><p>它是 2026 年浙大细分后的小类，只含计算机科学与技术、软件工程、信息安全 3 个专业；学生入学后先按大类培养，再在类内确认主修专业。2026 级大类新生主要由求是学院三个学园管理。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>先确认自己的学园、班级和辅导员。</li><li>大类阶段先把数学、程序设计、大学物理和英语打牢，三个专业都要用。</li></ul></div><p class="cite">依据 <a href="#source-mulu">浙江大学2026年本科生招生专业目录</a>、<a href="#source-qsxy">浙江大学求是学院</a></p></article><article id="three-majors" class="entry" data-search-item data-keywords="jisuanji ruanjian xinxi 3" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">07</span><span class="item-title">这三个专业分别学什么？</span></h3><p>计算机科学与技术偏计算机系统、算法与软硬件结合；软件工程偏大型软件开发、工程化与项目管理；信息安全偏密码学、网络与系统安全。三个专业前两年课程高度重叠，差别主要在专业核心课和毕业去向。</p><div class="tw" tabindex="0"><table><caption>工科试验班（计算机）涵盖专业（2026 年招生目录）</caption><thead><tr><th scope="col">专业</th><th scope="col">一句话侧重</th></tr></thead><tbody><tr><td>计算机科学与技术</td><td>计算机系统、算法、软硬件结合</td></tr><tr><td>软件工程</td><td>大型软件开发、工程化与项目管理</td></tr><tr><td>信息安全</td><td>密码学、网络与系统安全</td></tr></tbody></table></div><p class="cite">依据 <a href="#source-mulu">浙江大学2026年本科生招生专业目录</a></p></article><article id="confirm-rule" class="entry" data-search-item data-keywords="zyqr renxuan zyqr" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">08</span><span class="item-title">2026 级专业确认到底怎么定？</span></h3><p>2026 年招生章程只写“入学一年内确认主修专业”；招生办在 2026 年 6 月明确，今年对大类做了细分，推行“类内专业任选”。按这一口径，工科试验班（计算机）的学生在 3 个专业内选择，不再按绩点竞争名额。提前批、中外合作办学、按专业招生的学生不适用类内任选，按招生约定执行。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>把“类内任选”理解为“3 个专业都能选”，但仍要在系统里按时填报。</li><li>不要因为“任选”就完全不管绩点：转专业、奖学金、推免仍然看绩点。</li></ul></div><p class="cite">依据 <a href="#source-zhaosheng">浙江大学2026年本科招生章程（全文）与招生办答问</a>、<a href="#source-mulu">浙江大学2026年本科生招生专业目录</a></p></article><article id="confirm-timeline" class="entry" data-search-item data-keywords="shijian dongxueqi zyqr" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">09</span><span class="item-title">专业确认的时间线是怎样的？</span></h3><p>往期 2025 级的专业确认在冬学期进行（11—12 月），分轮填报、学院审核、学校公示。2026 级改为小类任选后，具体批次和系统操作要以本科生院、求是学院 2026 年秋冬通知为准；截至核对日，公开渠道还没有 2026 级的正式操作文件。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>每周看一次求是学院和本科生院通知。</li><li>以辅导员在班群发的截止时间为准，不要按往期日期推算。</li></ul></div><p class="cite">依据 <a href="#source-qsxy">浙江大学求是学院</a>、<a href="#source-zhaosheng">浙江大学2026年本科招生章程（全文）与招生办答问</a></p></article><article id="peiyang" class="entry pending" data-search-item data-keywords="" tabindex="-1"><p class="status">待确认</p><h3 class="sec"><span class="item-title">本届培养方案和大一课程在哪看？</span></h3><p>公开渠道没有查到 2026 级工科试验班（计算机）的完整培养方案，所以这里不写具体课程和毕业学分。可登录教务系统查本人适用方案，或问求是学院学园辅导员、计算机学院本科教学科。拿到 PDF 或截图后可以把大一课程表补进本手册。</p></article><article id="choose" class="entry" data-search-item data-keywords="xuanzhuanye xzy xuanze" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">10</span><span class="item-title">三个专业怎么选？</span></h3><p>先看三件事：专业核心课你愿不愿意学；毕业去向（读研、就业、出国）和你想要的是否一致；自己更强的部分是数学算法、工程开发还是安全攻防。三个专业前两年差别不大，真正的分化在大二后的专业核心课。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>看三个专业培养方案里的专业核心课清单。</li><li>找大二学长问真实作业量和项目强度，但把“个人体验”与“培养方案”分开。</li></ul></div><p class="cite">依据 <a href="#source-mulu">浙江大学2026年本科生招生专业目录</a></p></article><article id="tuition" class="entry" data-search-item data-keywords="xuefei sf zhusu" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">11</span><span class="item-title">学费和住宿费是多少？</span></h3><p>工科类按 6000 元/学年预收，实行学分制收费，学年末按所修学分结算。计算机科学与技术、软件工程在标准基础上上浮 15%，即 6900 元/学年；软件工程第三学年 16000 元、第四学年 10000 元。住宿费不超过 1600 元/学年。</p><div class="tw" tabindex="0"><table><caption>2026 年收费标准（节选）</caption><thead><tr><th scope="col">项目</th><th scope="col">标准</th></tr></thead><tbody><tr><td>工科类预收学费</td><td>6000 元/学年</td></tr><tr><td>计算机科学与技术</td><td>上浮 15%，6900 元/学年</td></tr><tr><td>软件工程</td><td>6900 元/学年；大三 16000、大四 10000</td></tr><tr><td>住宿费</td><td>不超过 1600 元/学年</td></tr></tbody></table></div><p class="cite">依据 <a href="#source-zhaosheng">浙江大学2026年本科招生章程（全文）与招生办答问</a></p></article></div></details></section>
+<section class="chapter" id="terms" data-keywords="学期 绩点 学分 xf jd"><details class="block" open><summary><h2>板块三 · 四学期制、学分与绩点</h2></summary><div class="inner"><article id="four-terms" class="entry" data-search-item data-keywords="xueqi qiu dong chun xia" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">12</span><span class="item-title">浙大一年到底几个学期？</span></h3><p>一个学年分秋、冬、春、夏四个教学段：2026 年 9 月 14 日秋学期上课，11 月 9 日冬学期上课，2027 年 2 月 22 日春学期上课，4 月 19 日夏学期上课。每个长学期都有自己的考试周，暑期另有短学期用于实践、实习或补修。</p><p class="cite">依据 <a href="#source-xiaoli">浙江大学2026—2027学年校历</a></p></article><article id="gpa-table" class="entry" data-search-item data-keywords="jidian jd 5.0 huansuan" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">13</span><span class="item-title">成绩怎么换成绩点？</span></h3><p>浙大用五分制：95—100 分 5.0，92—94 分 4.8，89—91 分 4.5，86—88 分 4.2，83—85 分 3.9，80—82 分 3.6，77—79 分 3.3，74—76 分 3.0，71—73 分 2.7，68—70 分 2.4，65—67 分 2.1，62—64 分 1.8，60—61 分 1.5，59 分及以下 0。</p><div class="tw" tabindex="0"><table><caption>课程成绩与绩点换算（浙大发本〔2022〕24号）</caption><thead><tr><th scope="col">百分制成绩</th><th scope="col">绩点</th></tr></thead><tbody><tr><td>95—100</td><td>5.0</td></tr><tr><td>92—94</td><td>4.8</td></tr><tr><td>89—91</td><td>4.5</td></tr><tr><td>86—88</td><td>4.2</td></tr><tr><td>83—85</td><td>3.9</td></tr><tr><td>80—82</td><td>3.6</td></tr><tr><td>77—79</td><td>3.3</td></tr><tr><td>74—76</td><td>3.0</td></tr><tr><td>71—73</td><td>2.7</td></tr><tr><td>68—70</td><td>2.4</td></tr><tr><td>65—67</td><td>2.1</td></tr><tr><td>62—64</td><td>1.8</td></tr><tr><td>60—61</td><td>1.5</td></tr><tr><td>59 及以下</td><td>0</td></tr></tbody></table></div><p class="cite">依据 <a href="#source-chengji">浙江大学本科课程成绩评定与管理办法（浙大发本〔2022〕24号）</a></p></article><article id="gpa-mean" class="entry" data-search-item data-keywords="pingjun zhuxiu gpa" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">14</span><span class="item-title">平均绩点和主修课程平均绩点有什么区别？</span></h3><p>平均学分绩点是所有修读课程按学分加权；主修课程平均绩点只算主修专业课程。奖学金、推免通常同时看两者，推免时主修课程绩点权重更高。出国成绩单自 2022 级起用 4.3 制，和校内 5.0 制不是一套。</p><p class="cite">依据 <a href="#source-chengji">浙江大学本科课程成绩评定与管理办法（浙大发本〔2022〕24号）</a>、<a href="#source-tuimian">心理与行为科学系推荐优秀应届本科毕业生免试攻读研究生实施细则</a></p></article><article id="warning" class="entry" data-search-item data-keywords="xyyj yujing tuixue" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">15</span><span class="item-title">学分太低会怎样？</span></h3><p>一个长学期获得学分低于 15 分，且每个长学期（含休学等时间）平均获得学分也低于 15 分的，给一次学业预警；连续两次学业预警，给一次退学警告；连续两次退学警告，学校可予退学。收到退学警告后 10 日内可申请退学试读。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>每学期结束核对一次已获学分。</li><li>收到预警立刻找辅导员和学院教学科排重修计划。</li></ul></div><p class="cite">依据 <a href="#source-xueji">浙江大学本科学生学籍管理办法（浙大发本〔2026〕35号）</a></p></article><article id="years" class="entry" data-search-item data-keywords="xiuye xiuxue yannian" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">16</span><span class="item-title">最长能读几年？休学能休多久？</span></h3><p>在校学习最长年限为主修专业规定学制再加 2 年（四年制即最长 6 年），参军和休学创业的时间不计入。每次休学最长 1 学年，累计不超过 2 学年；休学创业最长 3 学年。</p><p class="cite">依据 <a href="#source-xueji">浙江大学本科学生学籍管理办法（浙大发本〔2026〕35号）</a></p></article><article id="degree" class="entry" data-search-item data-keywords="xuewei xw 2.5" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">17</span><span class="item-title">拿学士学位要什么条件？</span></h3><p>按《浙江大学学位授予工作细则》，本科生作结业处理，或学习期间各门课程平均学分绩点低于 2.5（2002 级起），不授予学士学位；受记过及以上处分的，要提交书面申请由学位委员会审核。毕业当年以最新细则为准。</p><p class="cite">依据 <a href="#source-xuewei">浙江大学学位授予工作细则</a></p></article><article id="graduate" class="entry" data-search-item data-keywords="biye xuefen 80%" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">18</span><span class="item-title">什么时候能申请毕业？</span></h3><p>原则上取得主修专业培养方案规定课程总学分的 80% 及以上，可向学院提出预计毕业申请，进入毕业设计、毕业论文环节。结业也按 80% 的口径认定；结业后可在最长年限再加 2 年内补修换毕业证。</p><p class="cite">依据 <a href="#source-xueji">浙江大学本科学生学籍管理办法（浙大发本〔2026〕35号）</a></p></article></div></details></section>
+<section class="chapter" id="exam" data-keywords="考试 补考 缓考 重修 ks"><details class="block" open><summary><h2>板块四 · 课程、考试与补考</h2></summary><div class="inner"><article id="score-structure" class="entry" data-search-item data-keywords="ping shi qimo chengji" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">19</span><span class="item-title">一门课的总评成绩怎么构成？</span></h3><p>课程成绩一般由平时成绩和期末考核成绩构成，平时成绩原则上不低于 40%；任课教师要在开课第一周告知成绩构成比例和期末考核形式。总评成绩优秀或 90 分及以上比例一般不宜超过 30%。</p><p class="cite">依据 <a href="#source-chengji">浙江大学本科课程成绩评定与管理办法（浙大发本〔2022〕24号）</a></p></article><article id="w-q-null" class="entry" data-search-item data-keywords="w q null quekao qixiu" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">20</span><span class="item-title">成绩单上的 W、Q、null 是什么？</span></h3><p>W 是缺考或缓考，Q 是弃修，null 是考试违纪导致的无效。缺考（W）、弃修（Q）、零分、无效（null）都不能参加补考；缓考（W）不计入绩点，可参加后继学期同课程考试或学校统一补考。</p><p class="cite">依据 <a href="#source-chengji">浙江大学本科课程成绩评定与管理办法（浙大发本〔2022〕24号）</a></p></article><article id="huankao" class="entry" data-search-item data-keywords="huankao hk shengbing" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">21</span><span class="item-title">生病或时间冲突，怎么申请缓考？</span></h3><p>要在考试前提出申请，经学生所在学院同意、本科生院教务处审核；因病须同时提交校医院诊断证明。批准后成绩记“缓考（W）”，不计入绩点；可参加后继学期相同课程期末考核，也可参加学校统一补考，按补考课程记载。</p><p class="cite">依据 <a href="#source-chengji">浙江大学本科课程成绩评定与管理办法（浙大发本〔2022〕24号）</a></p></article><article id="bukao" class="entry" data-search-item data-keywords="bukao bk shenqing" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">22</span><span class="item-title">补考什么时候申请、哪些课没有补考？</span></h3><p>课程不及格或记“缺考（W）”的，有一次补考机会。学校统一安排补考的课程，要在考试周结束后 2 周内在教务系统提出申请，逾期视为放弃；未统一安排补考的课程，可在选课期间选“跟班补考”。思政、军体、美育、劳育、通识核心、研讨、荣誉课程，以及实验、实习、社会实践、课程设计、毕业论文等实践环节，不安排补考，只能重修。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>先查教务系统的“补考资格查询与确认”。</li><li>要重修的先选“放弃补考”，否则无法重修选课。</li></ul></div><p class="cite">依据 <a href="#source-chengji">浙江大学本科课程成绩评定与管理办法（浙大发本〔2022〕24号）</a></p></article><article id="chongxiu" class="entry" data-search-item data-keywords="chongxiu mianting cx mt" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">23</span><span class="item-title">重修和免听怎么办理？</span></h3><p>补考仍不及格、或不安排补考的课程，要重修；重修要按选课通知选课并参加考核。已修课程平均学分绩点在 3.5 以上，或已修读过该课程，可申请免听；思政、军体、美育、劳育、通识核心、研讨、荣誉课程和实验、实习、社会实践、课程设计、毕业论文不得免听。</p><p class="cite">依据 <a href="#source-chengji">浙江大学本科课程成绩评定与管理办法（浙大发本〔2022〕24号）</a></p></article><article id="cheat" class="entry" data-search-item data-keywords="weiji zuobi null" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">24</span><span class="item-title">考试违纪会怎么处理？</span></h3><p>考试违纪的课程成绩记为“无效（null）”，所获学分为 0，并计入课程学分绩点统计；同时按《浙江大学学生违纪处理办法》处理。违纪记录会影响奖学金、转专业和学位申请。</p><p class="cite">依据 <a href="#source-chengji">浙江大学本科课程成绩评定与管理办法（浙大发本〔2022〕24号）</a>、<a href="#source-xueji">浙江大学本科学生学籍管理办法（浙大发本〔2026〕35号）</a></p></article></div></details></section>
+<section class="chapter" id="transfer" data-keywords="转专业 zhuanzhuanye zzy"><details class="block" open><summary><h2>板块五 · 转专业</h2></summary><div class="inner"><article id="transfer-rule" class="entry" data-search-item data-keywords="zhuanzhuanye zzy 2年" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">25</span><span class="item-title">什么时候能转专业、能转几次？</span></h3><p>按《浙江大学本科生主修专业确认及转专业管理办法》（浙大发本〔2025〕28 号），除学校另有规定外，学生入学 2 年内可申请转入有接收容量的所有专业；入学满 2 年后，只能申请转入所在学院（系）内有容量的专业。跨学院（系）转专业成功后，不得再次申请跨学院（系）转专业。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>先确认自己属于“入学 2 年内”还是“满 2 年”。</li><li>跨院系机会只有一次，想清楚再报。</li></ul></div><p class="cite">依据 <a href="#source-zhuanzhuanye">心理与行为科学系本科生转专业实施细则（试行）</a></p></article><article id="transfer-process" class="entry" data-search-item data-keywords="liucheng shenqing zzy" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">26</span><span class="item-title">转专业的流程是什么？</span></h3><p>一般每学期末发布转专业通知，寒暑假后期线上报名，开学后进行资格审核、学院考核和公示。学生在教务系统提交申请，学院按细则组织笔试或面试，学院和学校分别公示后变更学籍。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>学期末盯本科生院“学籍管理—主修专业确认及转专业”通知。</li><li>报名前先看目标学院的转专业细则和容量。</li></ul></div><p class="cite">依据 <a href="#source-zhuanzhuanye">心理与行为科学系本科生转专业实施细则（试行）</a>、<a href="#source-ugrs">浙江大学本科生院</a></p></article><article id="transfer-cost" class="entry" data-search-item data-keywords="xuefen xuefei zzy" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">27</span><span class="item-title">转成之后学分和学费怎么算？</span></h3><p>转专业后按转入专业培养方案认定已修课程，缺的课要补修；学费按学分制和转入专业标准结算。具体学分替换办法由转入学院审核，跨学科门类可能需要降级修读。</p><p class="cite">依据 <a href="#source-zhuanzhuanye">心理与行为科学系本科生转专业实施细则（试行）</a>、<a href="#source-xueji">浙江大学本科学生学籍管理办法（浙大发本〔2026〕35号）</a></p></article><article id="transfer-example" class="entry pending" data-search-item data-keywords="" tabindex="-1"><p class="status">待确认</p><h3 class="sec"><span class="item-title">学院会看哪些条件？</span></h3><p>各学院转专业细则不同，通常看前置课程、每学期修读学分和累计绩点，部分专业有笔试或面试。以心理系 2025 级细则为例：一年级申请要求每长学期不低于 20 学分（大一寒假 20、暑假 40），累计绩点不低于 3.5，还要修过指定前置课。计算机类学院的具体门槛没有查到公开原文，报名前必须看目标学院当年细则。</p></article></div></details></section>
+<section class="chapter" id="awards" data-keywords="奖学金 助学金 推免 jxj"><details class="block" open><summary><h2>板块六 · 奖学金、资助与推免</h2></summary><div class="inner"><article id="school-scholarship" class="entry" data-search-item data-keywords="jiangxuejin jxj 6000" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">28</span><span class="item-title">浙江大学校设奖学金怎么评？</span></h3><p>浙江大学奖学金分三等：一等 6000 元，比例不超过参评学生的 3%；二等 4000 元，不超过 8%；三等 2000 元，不超过 20%。一等原则上要求学业成绩前 35% 且获得“优秀学生”荣誉，二等要求前 50% 且 2 项及以上个人荣誉，三等要求前 60% 且 1 项及以上个人荣誉；具体由学院细则确定。</p><div class="tw" tabindex="0"><table><caption>2025—2026 学年校设奖学金（节选）</caption><thead><tr><th scope="col">等级</th><th scope="col">金额</th><th scope="col">比例</th><th scope="col">学业/荣誉条件</th></tr></thead><tbody><tr><td>一等</td><td>6000 元</td><td>≤3%</td><td>前 35% + 优秀学生</td></tr><tr><td>二等</td><td>4000 元</td><td>≤8%</td><td>前 50% + 2 项荣誉</td></tr><tr><td>三等</td><td>2000 元</td><td>≤20%</td><td>前 60% + 1 项荣誉</td></tr></tbody></table></div><p class="cite">依据 <a href="#source-jiangxuejin">关于组织申报2025—2026学年浙江大学校设奖学金的通知</a></p></article><article id="national" class="entry" data-search-item data-keywords="guojia gj zhejiang" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">29</span><span class="item-title">国家奖学金、浙江省政府奖学金呢？</span></h3><p>国家奖学金按当年名额评选，标准为 10000 元/人；学习成绩排名和综合考评排名都位于前 10% 的可申请，未进前 10% 但达到前 30% 且在其他方面特别突出的，也可提交证明材料申请。浙江省政府奖学金一般为 6000 元/人，已获国家奖学金者不得申请。</p><p class="cite">依据 <a href="#source-guojiajiang">关于本科生申请2025—2026学年国家奖学金、浙江大学一等奖学金的通知</a></p></article><article id="honor" class="entry" data-search-item data-keywords="youxiu biaobing rongyu" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">30</span><span class="item-title">“优秀学生”和各类标兵是什么？</span></h3><p>评奖学金前要先拿荣誉称号。以 2025—2026 学年为例，“优秀学生”原则上要求同时获得学业优秀标兵和至少一项其他标兵（不含学业进步标兵），且思想政治素质、体质健康评价均为良好及以上。标兵由学生自主申报、学院审核。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>每学年按通知申报标兵，不要等评奖学金时才发现没荣誉。</li><li>学业优秀标兵通常看学年绩点和排名。</li></ul></div><p class="cite">依据 <a href="#source-guojiajiang">关于本科生申请2025—2026学年国家奖学金、浙江大学一等奖学金的通知</a>、<a href="#source-jiangxuejin">关于组织申报2025—2026学年浙江大学校设奖学金的通知</a></p></article><article id="aid" class="entry" data-search-item data-keywords="zhuxue dk qgzx kunnan" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">31</span><span class="item-title">家庭经济困难怎么办？</span></h3><p>学校提供奖助学金、勤工助学、助学贷款和入学绿色通道。家庭经济困难学生可先通过绿色通道入学，再按通知申请国家助学贷款、国家助学金和校内勤工助学岗位；具体额度和流程以学生工作部、资助中心当年通知为准。</p><p class="cite">依据 <a href="#source-zhaosheng">浙江大学2026年本科招生章程（全文）与招生办答问</a></p></article><article id="tuimian" class="entry" data-search-item data-keywords="baoyan tuimian tm" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">32</span><span class="item-title">想保研，大一要做什么？</span></h3><p>推免看学业评价成绩和素质评价成绩。以心理系细则为例，学业评价按“主修专业课程平均绩点 70%＋所有课程平均绩点 30%”计算，再加科研成果、竞赛、社会工作等素质评价，具体权重以学院细则为准。大一能确定的是：别挂科、把主修课绩点稳住、尽早进实验室或参加学科竞赛。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>大一先把高数、程序设计、大学物理和英语学扎实。</li><li>大一下开始接触 SRTP、学科竞赛和科研训练。</li></ul></div><p class="cite">依据 <a href="#source-tuimian">心理与行为科学系推荐优秀应届本科毕业生免试攻读研究生实施细则</a></p></article></div></details></section>
+<section class="chapter" id="service" data-keywords="网址 电话 办事 bangong"><details class="block" open><summary><h2>板块七 · 办事入口与联系方式</h2></summary><div class="inner"><article id="contacts" class="entry" data-search-item data-keywords="dianhua bangong lianxi" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">33</span><span class="item-title">常用电话和办公地点</span></h3><p>本科生院在紫金港校区东 1 教学楼，总机 0571-88981106；选课咨询 88206235、88206187，地点东 1B-121-1；学籍与转专业咨询以本科生院通知为准。求是学院和各学园办公室的电话以学院官网公布为准。</p><div class="tw" tabindex="0"><table><caption>常用联系方式</caption><thead><tr><th scope="col">单位/业务</th><th scope="col">电话</th><th scope="col">地点</th></tr></thead><tbody><tr><td>本科生院总机</td><td>0571-88981106</td><td>紫金港东 1 教学楼</td></tr><tr><td>选课咨询</td><td>88206235 / 88206187</td><td>东 1B-121-1</td></tr></tbody></table></div><p class="cite">依据 <a href="#source-ugrs">浙江大学本科生院</a>、<a href="#source-baodao">关于本科生2026—2027学年秋冬学期报到注册的温馨提示</a></p></article><article id="timetable" class="entry" data-search-item data-keywords="shangke shijianbiao zuoxi" tabindex="-1"><h3 class="sec"><span class="article-number" aria-hidden="true">34</span><span class="item-title">上课时间表</span></h3><p>2026—2027 学年校历附的上课时间：上午 1—5 节从 8:00 到 12:25，下午 6—10 节从 13:25 到 17:50，晚上 11—13 节从 18:50 到 21:15。</p><div class="tw" tabindex="0"><table><caption>浙江大学上课时间表（2026—2027 学年）</caption><thead><tr><th scope="col">时段</th><th scope="col">节次</th><th scope="col">时间</th></tr></thead><tbody><tr><td>上午</td><td>1—2</td><td>08:00—09:35</td></tr><tr><td>上午</td><td>3—5</td><td>10:00—12:25</td></tr><tr><td>下午</td><td>6—7</td><td>13:25—15:00</td></tr><tr><td>下午</td><td>8—10</td><td>15:05—17:50</td></tr><tr><td>晚上</td><td>11—13</td><td>18:50—21:15</td></tr></tbody></table></div><p class="cite">依据 <a href="#source-xiaoli">浙江大学2026—2027学年校历</a></p></article><article id="pending-materials" class="entry pending" data-search-item data-keywords="" tabindex="-1"><p class="status">待确认</p><h3 class="sec"><span class="item-title">这本手册还缺什么？</span></h3><p>还缺四份材料：① 2026 级工科试验班（计算机）培养方案（大一课程、毕业学分）；② 2026 级专业确认的正式操作通知（时间、系统、是否填志愿）；③ 计算机学院 2026 级转专业细则（前置课、绩点、容量）；④ 2026—2027 春夏学期选课通知。拿到后可以补上具体课程、名额和日期。</p><div class="card"><strong class="t">下一步怎么做</strong><ul><li>培养方案：教务系统或求是学院学园辅导员。</li><li>专业确认：求是学院、本科生院“学籍管理”通知。</li><li>转专业：计算机学院官网“本科生教育”栏。</li></ul></div></article></div></details></section>
+<section class="appendix" id="calculator" data-search-item data-keywords="GPA JD XF 绩点 加权 学分 计算器 试算" tabindex="-1">
+  <h2 class="sec item-title">绩点与学分加权试算</h2>
+  <div class="calc">
+    <p>按《浙江大学本科课程成绩评定与管理办法》（浙大发本〔2022〕24号）第十二条：所有修读课程都计入；官方表按整数百分制给分，小数成绩以教务系统为准。出国成绩单自 2022 级起用 4.3 制，与本表不同。</p><p class="cite">依据 <a href="#source-chengji">浙江大学本科课程成绩评定与管理办法（浙大发本〔2022〕24号）</a></p>
+    <form id="gpa-form" data-gpa="{&quot;bands&quot;: [{&quot;min&quot;: 0, &quot;max&quot;: 59, &quot;points&quot;: 0}, {&quot;min&quot;: 60, &quot;max&quot;: 61, &quot;points&quot;: 1.5}, {&quot;min&quot;: 62, &quot;max&quot;: 64, &quot;points&quot;: 1.8}, {&quot;min&quot;: 65, &quot;max&quot;: 67, &quot;points&quot;: 2.1}, {&quot;min&quot;: 68, &quot;max&quot;: 70, &quot;points&quot;: 2.4}, {&quot;min&quot;: 71, &quot;max&quot;: 73, &quot;points&quot;: 2.7}, {&quot;min&quot;: 74, &quot;max&quot;: 76, &quot;points&quot;: 3.0}, {&quot;min&quot;: 77, &quot;max&quot;: 79, &quot;points&quot;: 3.3}, {&quot;min&quot;: 80, &quot;max&quot;: 82, &quot;points&quot;: 3.6}, {&quot;min&quot;: 83, &quot;max&quot;: 85, &quot;points&quot;: 3.9}, {&quot;min&quot;: 86, &quot;max&quot;: 88, &quot;points&quot;: 4.2}, {&quot;min&quot;: 89, &quot;max&quot;: 91, &quot;points&quot;: 4.5}, {&quot;min&quot;: 92, &quot;max&quot;: 94, &quot;points&quot;: 4.8}, {&quot;min&quot;: 95, &quot;max&quot;: 100, &quot;points&quot;: 5.0}], &quot;integer_scores&quot;: true}" novalidate>
+      <div class="courses"></div>
+      <div class="row"><button type="button" class="btn" data-add>添加一门课</button></div>
+      <output class="out" aria-live="polite"></output>
+    </form>
+    <template id="course-template"><div class="course-row">
+      <label>课程学分 <input type="number" min="0" step="any" data-credits></label>
+      <label>总评成绩 <input type="number" min="0" max="100" step="any" data-score></label>
+      <button type="button" class="btn" data-remove aria-label="移除这门课程">移除</button>
+    </div></template>
+  </div>
+</section>
+<section id="action-plan" tabindex="-1"><h2 class="sec">终极行动清单</h2><div class="tw" tabindex="0"><table><caption>从今天到暑假：按校历排的行动清单</caption><thead><tr><th scope="col">时间</th><th scope="col">做什么</th><th scope="col">去哪办</th></tr></thead><tbody><tr><td>现在—2026-12-31</td><td>确认主修专业；核对冬学期课程与考试安排</td><td>教务系统、辅导员</td></tr><tr><td>2027-01-01—01-05</td><td>元旦；期末复习</td><td>—</td></tr><tr><td>2027-01-06—01-15</td><td>全校停课考试</td><td>按教务系统安排</td></tr><tr><td>2027-01-16—02-18</td><td>寒假；查成绩，需要补考的在 2 周内申请</td><td>教务系统</td></tr><tr><td>2027-02-19</td><td>春学期报到注册</td><td>所在学院</td></tr><tr><td>2027-02-22</td><td>春学期开始上课</td><td>—</td></tr><tr><td>2027-04-17—04-18、04-24—04-25</td><td>春学期考试</td><td>教务系统</td></tr><tr><td>2027-04-19</td><td>夏学期开始上课</td><td>—</td></tr><tr><td>2027-06-15—06-26</td><td>全校停课考试</td><td>教务系统</td></tr><tr><td>2027-06-27</td><td>暑假开始</td><td>—</td></tr></tbody></table></div></section>
+<section class="appendix" id="sources" tabindex="-1"><h2 class="sec">事实来源</h2><ol class="source-list"><li id="source-xueji"><a href="https://www.zju.edu.cn/xxgk/2026/1013/c17978a3213972/page.htm">浙江大学本科学生学籍管理办法（浙大发本〔2026〕35号）</a><span class="source-scope">2026 年 9 月 17 日印发并施行；含注册、学业预警、休学、毕业与学位</span></li><li id="source-chengji"><a href="https://meetc.zju.edu.cn/2024/0306/c79045a2885825/page.htm">浙江大学本科课程成绩评定与管理办法（浙大发本〔2022〕24号）</a><span class="source-scope">现行成绩评定办法；含 5.0 绩点表、缓考、补考、重修、免听</span></li><li id="source-xiaoli"><a href="https://ugrs.zju.edu.cn/2026/0710/c28218a3187939/page.htm">浙江大学2026—2027学年校历</a><span class="source-scope">本科生院 2026 年 7 月 10 日发布；含秋冬、春夏学期考试周与寒暑假</span></li><li id="source-zhaosheng"><a href="https://tidenews.com.cn/news.html?id=3467864">浙江大学2026年本科招生章程（全文）与招生办答问</a><span class="source-scope">潮新闻 2026 年 6 月 9 日刊载；含“入学一年内确认主修专业”“类内专业任选”和收费标准</span></li><li id="source-mulu"><a href="https://zdzsc.zju.edu.cn/2026/0613/c87333a3178523/page.htm">浙江大学2026年本科生招生专业目录</a><span class="source-scope">招生办 2026 年 6 月 15 日发布；工科试验班（计算机）含 3 个专业</span></li><li id="source-zhuanzhuanye"><a href="http://www.psych.zju.edu.cn/2025/0713/c27653a3069402/page.htm">心理与行为科学系本科生转专业实施细则（试行）</a><span class="source-scope">依据《浙江大学本科生主修专业确认及转专业管理办法》（浙大发本〔2025〕28号）；反映 2 年内转专业、满 2 年院内转的通行规则</span></li><li id="source-jiangxuejin"><a href="http://www.sis.zju.edu.cn/sischinese/2026/1006/c12596a3211428/page.htm">关于组织申报2025—2026学年浙江大学校设奖学金的通知</a><span class="source-scope">外语学院 2026 年 10 月 6 日发布；校设奖学金等级、金额与比例</span></li><li id="source-guojiajiang"><a href="http://www.cmm.zju.edu.cn/2026/0930/c38791a3210891/pagem.htm">关于本科生申请2025—2026学年国家奖学金、浙江大学一等奖学金的通知</a><span class="source-scope">医学院 2026 年 9 月 30 日发布；国家奖学金前 10%/30% 口径与一奖 3% 比例</span></li><li id="source-tuimian"><a href="http://www.psych.zju.edu.cn/_upload/article/files/19/a2/9130ab084867a2bc643d51df005b/3828df39-8a33-4734-8a69-68d4276417eb.pdf">心理与行为科学系推荐优秀应届本科毕业生免试攻读研究生实施细则</a><span class="source-scope">学院推免细则示例；学业评价＝主修课程平均绩点 70%＋所有课程平均绩点 30%，另加素质评价</span></li><li id="source-xuewei"><a href="http://www.grs.zju.edu.cn/2008/0919/c62936a2305542/page.psp">浙江大学学位授予工作细则</a><span class="source-scope">信息公开页；学士学位条款含“平均学分绩点低于 2.5 不授予”（2002 级起），毕业当年以最新细则为准</span></li><li id="source-baodao"><a href="https://mse.zju.edu.cn/2026/0709/c50981a3187481/pagem.htm">关于本科生2026—2027学年秋冬学期报到注册的温馨提示</a><span class="source-scope">材料科学与工程学院 2026 年 7 月 10 日发布；含 9 月 11 日报到、补考与第三轮选课安排</span></li><li id="source-ugrs"><a href="https://ugrs.zju.edu.cn/">浙江大学本科生院</a><span class="source-scope">本科教学通知、校历、办事指南的发布入口</span></li><li id="source-qsxy"><a href="http://qsxy.zju.edu.cn/">浙江大学求是学院</a><span class="source-scope">大一新生大类培养与学园管理单位</span></li><li id="source-zdbk"><a href="https://zdbk.zju.edu.cn/">浙江大学本科教学管理信息服务平台</a><span class="source-scope">选课、成绩、主修专业确认、转专业申请的主系统</span></li><li id="source-course"><a href="https://course.zju.edu.cn/">学在浙大</a><span class="source-scope">课程资源与在线教学平台</span></li><li id="source-library"><a href="http://libweb.zju.edu.cn/">浙江大学图书馆</a><span class="source-scope">馆藏、数据库、借阅与学习空间</span></li><li id="source-xinsheng"><a href="http://regi.zju.edu.cn/home">浙江大学新生服务网</a><span class="source-scope">新生报到、缴费、住宿与入学教育入口</span></li><li id="source-xxgk"><a href="https://www.zju.edu.cn/xxgk/">浙江大学信息公开网</a><span class="source-scope">学籍、学位、奖学金、收费等学校文件</span></li></ol></section>
+      <footer class="foot"><b>浙江大学</b> ｜ 大学信息差大白话手册</footer>
+    </div>
+  </main>
+  <div id="searchBox">
+    <label for="searchInput" class="sr-only">搜索手册</label>
+    <input id="searchInput" type="search" placeholder="搜索手册…（Ctrl+K）" autocomplete="off" aria-controls="searchResults" aria-expanded="false">
+    <ul id="searchResults" aria-label="搜索结果"></ul>
+    <div id="searchHint">Esc 关闭 · ↑↓ 选择 · 回车跳转</div>
+    <span id="search-status" class="sr-only" role="status"></span>
+  </div>
+  <button id="topBtn" type="button" title="回到顶部" aria-label="回到顶部" tabindex="-1">↑</button>
+  <div id="toast" role="status"></div>
+  <script>
+
+    const search = document.getElementById('searchInput');
+    const searchBox = document.getElementById('searchBox');
+    const panel = document.getElementById('searchResults');
+    const status = document.getElementById('search-status');
+    const nav = document.getElementById('nav');
+    const aside = document.getElementById('sidebar');
+    const navToggle = document.querySelector('#topbar .burger');
+    const backdrop = document.getElementById('backdrop');
+    const mobile = matchMedia('(max-width: 960px)');
+    const progress = document.getElementById('progress');
+    const topButton = document.getElementById('topBtn');
+    const toast = document.getElementById('toast');
+    const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+    const targets = Array.from(document.querySelectorAll('main [data-search-item], main #links, main #glossary, main #action-plan, main #sources'));
+    const normalize = value => value.normalize('NFKC').toLocaleLowerCase();
+
+    const entries = targets.map(target => {
+      const section = target.closest('section');
+      const title = target.querySelector('.item-title, h2.sec').textContent;
+      const chapter = section.querySelector('h2').textContent;
+      const lines = Array.from(target.querySelectorAll('p:not(.cite,.status), li, td'), node => node.textContent.trim());
+      return {target, title, chapter, lines, titleKey: normalize(title),
+              bodyKey: normalize(lines.join(' ')),
+              keywords: normalize(target.dataset.keywords || ''),
+              groupKeywords: normalize(section.dataset.keywords || '')};
+    });
+
+    function relevance(entry, term) {
+      if (entry.titleKey.includes(term)) return 9;
+      if (entry.keywords.includes(term)) return 7;
+      if (entry.bodyKey.includes(term)) return 4;
+      return entry.groupKeywords.includes(term) ? 1 : 0;
+    }
+
+    function highlightText(node, value, terms, limit) {
+      const normalized = normalize(value);
+      const term = normalized.length === value.length && terms.find(word => normalized.includes(word));
+      const match = term ? normalized.indexOf(term) : -1;
+      const start = limit === undefined ? 0 : Math.max(0, match - 24);
+      const end = limit === undefined ? value.length : Math.min(value.length, start + limit);
+      const prefix = start ? '…' : '';
+      const suffix = end < value.length ? '…' : '';
+      if (!term || match + term.length > end) {
+        node.textContent = prefix + value.slice(start, end) + suffix;
+        return;
+      }
+      const highlight = document.createElement('mark');
+      highlight.className = 'hit';
+      highlight.textContent = value.slice(match, match + term.length);
+      node.append(prefix + value.slice(start, match), highlight, value.slice(match + term.length, end) + suffix);
+    }
+
+    function closeSearch() {
+      panel.classList.remove('show');
+      search.setAttribute('aria-expanded', 'false');
+    }
+
+    function showResults() {
+      const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+      panel.replaceChildren();
+      if (!terms.length) {
+        closeSearch();
+        return;
+      }
+      const hits = entries.map(entry => ({entry, scores: terms.map(term => relevance(entry, term))}))
+        .filter(hit => hit.scores.every(Boolean))
+        .map(({entry, scores}) => ({entry, score: scores.reduce((sum, value) => sum + value, 0)}))
+        .sort((a, b) => b.score - a.score);
+      const count = document.createElement('li');
+      count.className = 'rc';
+      count.textContent = hits.length ? '找到 ' + hits.length + ' 条' + (hits.length > 12 ? '，显示前 12 条' : '。')
+        : '没有找到相关条目，请试试其他关键词。';
+      panel.append(count);
+      status.textContent = count.textContent;
+
+      for (const {entry} of hits.slice(0, 12)) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        const title = document.createElement('span');
+        const summary = document.createElement('span');
+        const snippet = entry.lines.find(line => terms.some(term => normalize(line).includes(term))) || entry.lines[0];
+        link.href = '#' + entry.target.id;
+        link.className = 'r';
+        title.className = 'rt';
+        summary.className = 'rs';
+        highlightText(title, entry.title, terms);
+        highlightText(summary, entry.chapter + (snippet ? ' · ' + snippet : ''), terms, 92);
+        link.append(title, summary);
+        item.append(link);
+        panel.append(item);
+      }
+      panel.classList.add('show');
+      search.setAttribute('aria-expanded', 'true');
+    }
+
+    function markDirectory(target, expand = false) {
+      const chapter = target?.closest('main section.chapter');
+      for (const link of links) {
+        const active = target && link.hash.slice(1) === target.id;
+        link.classList.toggle('on', Boolean(active));
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+      if (expand && chapter) {
+        const group = Array.from(nav.querySelectorAll('.navgrp')).find(item => item.dataset.chapter === chapter.id);
+        if (group) group.open = true;
+      }
+    }
+
+    function setDrawer(open, restoreFocus = false) {
+      const visible = mobile.matches && open;
+      aside.classList.toggle('open', visible);
+      aside.inert = mobile.matches && !visible;
+      navToggle.setAttribute('aria-expanded', String(visible));
+      backdrop.classList.toggle('show', visible);
+      document.body.classList.toggle('drawer-open', visible);
+      if (visible) {
+        closeSearch();
+        (nav.querySelector('.on') || nav.querySelector('summary'))?.focus({preventScroll: true});
+      } else if (restoreFocus && mobile.matches) navToggle.focus({preventScroll: true});
+    }
+
+    navToggle.addEventListener('click', () => setDrawer(!aside.classList.contains('open'), true));
+    backdrop.addEventListener('click', () => setDrawer(false, true));
+    mobile.addEventListener('change', () => setDrawer(false));
+    setDrawer(false);
+
+    function openTarget(target) {
+      const block = target.closest('details.block');
+      if (block) block.open = true;
+      markDirectory(target, true);
+    }
+
+    function clearBodyHighlights() {
+      for (const mark of document.querySelectorAll('main mark[data-search-mark]')) {
+        const parent = mark.parentNode;
+        mark.replaceWith(document.createTextNode(mark.textContent));
+        parent.normalize();
+      }
+    }
+
+    function highlightBody(target) {
+      clearBodyHighlights();
+      const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+      const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (!node.parentElement.closest('button, .cite') && terms.some(term => normalize(node.nodeValue).includes(term))) {
+          nodes.push(node);
+        }
+      }
+      for (const node of nodes.slice(0, 80)) {
+        const fragment = document.createDocumentFragment();
+        highlightText(fragment, node.nodeValue, terms);
+        fragment.querySelector('mark')?.setAttribute('data-search-mark', '');
+        node.replaceWith(fragment);
+      }
+    }
+
+    function jump(event) {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target) return;
+      openTarget(target);
+      if (event.currentTarget === panel) highlightBody(target);
+      if (aside.classList.contains('open')) setDrawer(false);
+      closeSearch();
+      requestAnimationFrame(() => target.focus({preventScroll: true}));
+    }
+
+    nav.addEventListener('click', jump);
+    panel.addEventListener('click', jump);
+    search.addEventListener('input', () => {
+      clearBodyHighlights();
+      showResults();
+    });
+    search.addEventListener('focus', showResults);
+    searchBox.addEventListener('keydown', event => {
+      if (event.isComposing) return;
+      if (event.key === 'Escape') {
+        search.value = '';
+        closeSearch();
+        search.blur();
+        return;
+      }
+      const results = Array.from(panel.querySelectorAll('a.r'));
+      if (!results.length || !panel.classList.contains('show')) return;
+      if (event.key === 'Enter' && event.target === search) {
+        event.preventDefault();
+        results[0].click();
+      }
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const current = results.indexOf(document.activeElement);
+        const next = current < 0 ? (event.key === 'ArrowDown' ? 0 : results.length - 1)
+          : current + (event.key === 'ArrowDown' ? 1 : -1);
+        if (next < 0) search.focus();
+        else results[Math.min(next, results.length - 1)].focus();
+      }
+    });
+    document.addEventListener('pointerdown', event => {
+      if (!searchBox.contains(event.target)) closeSearch();
+    });
+    document.addEventListener('keydown', event => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setDrawer(false);
+        search.focus();
+        search.select();
+      } else if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.target.closest?.('input, textarea, [contenteditable]')) {
+        event.preventDefault();
+        setDrawer(false);
+        search.focus();
+      } else if (event.key === 'Escape' && aside.classList.contains('open')) {
+        setDrawer(false, true);
+      }
+    });
+
+    let scrollFrame = 0;
+    function updateReadingPosition() {
+      const root = document.documentElement;
+      const remaining = root.scrollHeight - root.clientHeight;
+      progress.style.width = (remaining > 0 ? Math.min(100, root.scrollTop / remaining * 100) : 0) + '%';
+      topButton.classList.toggle('show', window.scrollY > 600);
+      topButton.tabIndex = window.scrollY > 600 ? 0 : -1;
+      const line = mobile.matches ? 140 : 105;
+      let current;
+      for (const target of targets) {
+        if (!target.getClientRects().length) continue;
+        if (target.getBoundingClientRect().top > line) break;
+        current = target;
+      }
+      markDirectory(current);
+      scrollFrame = 0;
+    }
+
+    function followHash() {
+      const node = document.getElementById(location.hash.slice(1));
+      const target = node?.closest('[data-search-item], main section:not(.chapter)');
+      if (target) {
+        const collapsed = target.closest('details.block:not([open])');
+        openTarget(target);
+        if (collapsed) target.scrollIntoView();
+      } else updateReadingPosition();
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateReadingPosition);
+    }, {passive: true});
+    window.addEventListener('hashchange', followHash);
+    topButton.addEventListener('click', () => window.scrollTo(0, 0));
+    updateReadingPosition();
+    followHash();
+
+    let toastTimer;
+    for (const target of targets.filter(item => item.matches('article'))) {
+      const copy = document.createElement('button');
+      copy.type = 'button';
+      copy.className = 'cpy';
+      copy.setAttribute('aria-label', '复制本节链接');
+      copy.title = '复制本节链接';
+      copy.textContent = '↗';
+      copy.addEventListener('click', async () => {
+        const url = new URL(location.href);
+        url.hash = target.id;
+        try {
+          await navigator.clipboard.writeText(url.href);
+          toast.textContent = '已复制本节链接';
+        } catch {
+          window.history.replaceState(null, '', url.href);
+          toast.textContent = '已定位本节，可复制地址栏链接';
+        }
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1700);
+      });
+      target.querySelector('h3.sec').append(copy);
+    }
+
+    const calculator = document.getElementById('gpa-form');
+    if (calculator) {
+      const rules = JSON.parse(calculator.dataset.gpa);
+      const courses = calculator.querySelector('.courses');
+      const output = calculator.querySelector('output');
+      const rowTemplate = document.getElementById('course-template');
+
+      function calculate() {
+        let creditsTotal = 0;
+        let gradeTotal = 0;
+        let scoreTotal = 0;
+        let unmatched = 0;
+        for (const row of courses.querySelectorAll('.course-row')) {
+          const credits = row.querySelector('[data-credits]').valueAsNumber;
+          const score = row.querySelector('[data-score]').valueAsNumber;
+          if (Number.isNaN(credits) && Number.isNaN(score)) continue;
+          const band = rules.bands.find(item => score >= item.min && score <= item.max);
+          if (!(credits > 0) || !band || (rules.integer_scores && !Number.isInteger(score))) {
+            unmatched++;
+            continue;
+          }
+          creditsTotal += credits;
+          gradeTotal += credits * band.points;
+          scoreTotal += credits * score;
+        }
+        if (unmatched) {
+          output.textContent = `有 ${unmatched} 行未填完整或超出已核实的成绩区间，请核对后计算。`;
+        } else if (creditsTotal) {
+          output.textContent = `平均绩点 ${ (gradeTotal / creditsTotal).toFixed(2) } · 学分加权成绩 ${ (scoreTotal / creditsTotal).toFixed(2) } · ${creditsTotal} 学分`;
+        } else {
+          output.textContent = '填写课程学分和百分制总评成绩。';
+        }
+      }
+
+      function addCourse(focus = false) {
+        courses.append(rowTemplate.content.cloneNode(true));
+        const row = courses.lastElementChild;
+        if (rules.integer_scores) row.querySelector('[data-score]').step = '1';
+        if (focus) row.querySelector('input').focus();
+      }
+
+      calculator.addEventListener('submit', event => event.preventDefault());
+      calculator.addEventListener('input', calculate);
+      calculator.addEventListener('click', event => {
+        if (event.target.closest('[data-add]')) addCourse(true);
+        const remove = event.target.closest('[data-remove]');
+        if (remove) {
+          remove.closest('.course-row').remove();
+          if (!courses.children.length) addCourse();
+          calculate();
+        }
+      });
+      addCourse();
+      addCourse();
+      calculate();
+    }
+  </script>
+</body>
+</html>
+

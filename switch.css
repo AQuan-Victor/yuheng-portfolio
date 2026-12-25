@@ -1,0 +1,13 @@
+.webfolio{display:grid;gap:18px;padding:40px 5%;border-left:2px solid #cba973;background:linear-gradient(90deg,#87634530,transparent)}
+.webfolio a{font-size:clamp(22px,3vw,36px);color:#fff0ce;text-decoration:none}
+.webfolio small{color:#cfb385}
+#works .feature{border:none;margin:0;padding-bottom:0}
+#works .subwork{display:none}
+.neuro button{cursor:pointer;font:inherit;min-height:44px}
+.neuro button.nt{display:block;padding:7px}
+.neuro .route{line-height:40px}
+.neuro .fork{padding-top:40px}
+.neuro button[aria-pressed=true],.neuro button:hover{background:linear-gradient(120deg,#443320,#262019);border-color:#e3be80;box-shadow:0 0 20px #fdbc561c}
+.neuro button[aria-pressed=false]{background:#181817;box-shadow:none;border-color:#aa956459}
+#roleinfo{text-align:left;margin:20px auto 0;border-top:1px solid #b9945c66;padding-top:12px;max-width:840px;line-height:1.7;min-height:96px;font-size:15px}
+#roleinfo strong{color:#ebcd9a;font-size:16px}

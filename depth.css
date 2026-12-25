@@ -1,0 +1,45 @@
+.feature,.study{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:start}
+.feature{align-items:center;border-bottom:1px solid #d1a56745;padding-bottom:38px;margin-bottom:35px;scroll-margin-top:96px}
+.feature small,.study small,.awardjump{font-size:14px;color:#d9b880;line-height:1.65}
+.feature h3,.study h3,.busstory h3,.subwork{font-size:clamp(22px,2.1vw,31px);margin:10px 0;color:#f3ebdf;line-height:1.4}
+.feature p,.study p,.busstory p,.study dd{font-size:16px;line-height:1.9;color:#d2cec7;margin-top:14px}
+.feature .question{font-size:19px;color:#f3e4cd;font-weight:600}
+.guides{background:linear-gradient(125deg,#30261cc9,#100f11de);padding:25px;border:1px solid #c69f6155;border-radius:12px}
+.guides blockquote{margin:12px 0 22px;color:#f6e8d1;line-height:1.7}
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.samples a{color:#f6e8d1;display:grid;gap:6px;text-decoration:none;align-content:start}
+.samples img{width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:5px;margin-bottom:6px}
+.samples a:hover img{outline:2px solid #c2a16c}
+.samples span,.guides p{color:#c3bcb1;font-size:13px;line-height:1.65}
+.busstory{margin:24px 0 32px;border-left:2px solid #be9d69;padding-left:20px}
+.busstory h3{font-size:22px}
+.study article{border-top:1px solid #d1a56766;padding-top:24px}
+.study summary,.awardjump{display:block;color:#ebcc98;padding:14px 0;cursor:pointer;text-decoration:none}
+.study summary:after{content:' ＋'}
+.study details[open] summary:after{content:' −'}
+.study dt{color:#eddbbc;margin-top:10px}
+.study dd{margin:4px 0 14px;font-size:15px}
+@media(max-width:850px){.feature,.study{grid-template-columns:1fr;gap:24px}.guides{padding:15px}.samples{gap:10px}.samples strong{font-size:14px}.samples span{font-size:12px}.feature .question{font-size:17px}.study summary{font-size:15px}.busstory{padding-left:12px}}
+@media print{
+#research,.guides,.awardjump,.feature .question,.concept p:last-child,.subwork,.concept small,.busstory p{display:none!important}
+.feature,.busstory{margin:0;padding:0;display:block;border:none}
+.feature h3,.busstory h3{font-size:11pt;margin:3pt 0}
+}
+@media print{
+body .concept p,body #topology .leadtext,body #matrix .intro,body .monologue-strip{display:none!important}
+body .concept p:last-child,body .busstory p{display:block!important;font-size:10pt!important;line-height:1.4!important;margin:3pt 0!important}
+body .timeline-open-col{min-height:0!important;height:auto!important}
+body #timeline .timeline-open-grid{margin:0!important}
+body #portfolio{margin-top:5pt!important}
+body .footer-open{break-inside:avoid}
+}
+.study details{border-top:1px solid #c9a16a38}
+.study details:first-of-type{margin-top:20px}
+.study summary{display:flex;align-items:center;justify-content:space-between;gap:10px;line-height:1.6}
+.study summary:after{flex:none}
+.study details[open]{padding-bottom:16px}
+.study details p,.study details dt:first-child{margin-top:0}
+.study details p+p{margin-top:12px}
+.study summary:focus-visible{outline:1px solid #dbbe87}
+.study article{min-width:0}
+@media(max-width:850px){.study{gap:34px}}

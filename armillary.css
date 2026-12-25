@@ -1,0 +1,34 @@
+.spine-narrative-flow{padding-top:0}
+#hero{position:relative;display:flex;align-items:center;height:100svh;min-height:620px;transform:none;opacity:1;padding:60px 0 0;isolation:isolate}
+.machine{position:absolute;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);overflow:hidden;z-index:-1;background:radial-gradient(ellipse at 76% 47%,#7c552e44,transparent 50%)}
+.machine canvas{position:absolute;left:75%;top:51%;width:max(78vw,103vh);height:max(78vw,103vh);transform:translate(-50%,-50%);background:center/contain no-repeat}
+.machine:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#09090bec 4%,#09090b99 33%,transparent 62%),linear-gradient(0deg,#09090b 0%,transparent 16%)}
+.signature{padding-left:clamp(48px,6vw,108px);color:#f6ead5;text-shadow:0 3px 24px black}
+.folio,.latin{letter-spacing:.28em;font-size:12px;color:#d3b088;font-weight:600}
+.signature h1{font-size:clamp(76px,8.6vw,146px);line-height:1.2;letter-spacing:.035em;margin:26px 0 8px;font-weight:900}
+.latin{font:normal clamp(24px,3vw,46px) Georgia;letter-spacing:.21em}
+.signature p{font-size:16px;line-height:2;margin:34px 0;color:#e2d8ca}
+.signature a,.connect a{color:#f3d4a6;text-decoration:none;border-bottom:1px solid #ac8958;padding:8px 0}
+#motion{position:absolute;bottom:44px;right:8px;border-radius:50%;border:1px solid #c9955777;background:#171410cc;color:#f4dec0;width:44px;height:44px;cursor:pointer}
+.papers{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.papers button{background:linear-gradient(120deg,#211d19,#101012);color:white;border:1px solid #aa895e55;border-radius:16px;padding:22px;display:grid;grid-template-columns:34% 1fr;gap:10px 22px;align-items:center;cursor:zoom-in;text-align:left;font:inherit}
+.papers img{grid-row:1/4;width:100%;height:165px;object-fit:contain}
+.papers span,.papers em{font-size:14px;color:#e7c899;font-style:normal}
+.papers strong{font-size:21px}
+.papers button:hover{border-color:#d8ad71}
+.connect{display:flex;align-items:center;flex-wrap:wrap;gap:26px;margin-top:54px}.connect h2{margin-right:auto}
+#paper{margin:auto;background:#131313;border:1px solid #a58156;padding:12px;max-width:96vw;max-height:96dvh}
+#paper::backdrop{background:#000d}#paper img{display:block;max-width:88vw;max-height:82dvh}#paper button{display:block;margin:0 0 10px auto;color:white;background:none;border:0;cursor:pointer;padding:8px}
+@media(max-width:1000px){.papers{grid-template-columns:1fr}.signature{padding-left:12px}.signature p{font-size:14px}}
+@media(max-width:700px){
+#hero{align-items:end;padding:0 0 7vh}.machine canvas{width:124vw;height:124vw;left:61%;top:31%}
+.machine:after{background:linear-gradient(0deg,#09090b 3%,#09090bc4 32%,transparent 58%)}
+.signature h1{font-size:64px;margin:12px 0 2px}.signature p{margin:14px 0 20px}.folio{font-size:10px}.papers button{padding:12px;gap:8px 12px}.papers strong{font-size:17px}.papers span{font-size:12px}.connect{display:grid;gap:10px}}
+@media print{.machine,#motion{display:none}#hero{min-height:auto;height:auto}.signature{color:black;text-shadow:none}}
+.machine canvas{width:max(87vw,116vh);height:max(87vw,116vh);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 92%,transparent)}
+@media(max-width:700px){.machine canvas{width:132vw;height:132vw}}
+@media(min-width:701px){.machine:after{background:linear-gradient(90deg,#09090bef 8%,#09090bd9 35%,transparent 62%),linear-gradient(0deg,#09090b 0%,transparent 16%)}}
+.machine{background:radial-gradient(ellipse at 84% 36%,#332d263d,transparent 62%)}
+.machine canvas{width:100%;height:100%;inset:0;transform:none;mask-image:none;filter:saturate(.57) brightness(.78)}
+.machine:after{background:linear-gradient(90deg,#08090afc 0%,#090a0be8 22%,#090a0bb8 38%,transparent 70%),linear-gradient(0deg,#09090b 0%,transparent 26%,transparent 76%,#09090b94 100%)}
+@media(max-width:700px){.machine:after{background:linear-gradient(0deg,#09090b 5%,#09090be8 30%,transparent 63%,#09090b77)}}
