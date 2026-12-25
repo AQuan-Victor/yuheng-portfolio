@@ -2,7 +2,7 @@
 const canvas=document.querySelector('#mechanism'),button=document.querySelector('#motion'),T=window.THREE;
 let renderer;
 try{renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'})}
-catch{button.hidden=true;function fallback(){const w=canvas.clientWidth,h=canvas.clientHeight,m=w<=700,size=m?Math.max(w*2.14,h*1.07):Math.max(w*1.64,h*1.95);canvas.style.background='url(foundry.webp) '+(w*(m?.814:.863)-size/2)+'px '+(h*(m?.29:.55)-size/2)+'px / '+size+'px no-repeat'}fallback();window.addEventListener('resize',fallback);return}
+catch{button.hidden=true;function fallback(){const w=canvas.clientWidth,h=canvas.clientHeight,m=w<=700,size=m?Math.max(w*2.14,h*1.07):Math.max(w*1.64,h*1.95);canvas.style.background='url(fast/sky.webp) '+(w*(m?.814:.863)-size/2)+'px '+(h*(m?.29:.55)-size/2)+'px / '+size+'px no-repeat'}fallback();window.addEventListener('resize',fallback);return}
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(50,1,.1,60);
 cam.position.z=10;
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight,m=w<=700;
@@ -11,7 +11,7 @@ const x=w*(m?.814:.863),y=h*(m?.29:.55);
 cam.setViewOffset(size,size,size/2-x,size/2-y,w,h);
 canvas.style.backgroundSize=size+'px '+size+'px';
 canvas.style.backgroundPosition=(x-size/2)+'px '+(y-size/2)+'px';
-renderer.setPixelRatio(Math.min(1.45,1960/w,devicePixelRatio*1.2));renderer.setSize(w,h,false)}
+renderer.setPixelRatio(Math.min(m?1.35:1.2,1680/w,devicePixelRatio*1.2));renderer.setSize(w,h,false)}
 resize();
 const tau=Math.PI*2;
 // Original orbital foundry. One procedural plating atlas shared by all levels.
@@ -86,7 +86,7 @@ scene.fog=new T.Fog(0x352d25,6.3,15);
 const key=new T.DirectionalLight(0xffe2bc,4.9);
 key.position.set(-4,6,2);key.castShadow=true;
 Object.assign(key.shadow.camera,{left:-4.6,right:4.6,top:4.6,bottom:-4.6,near:.1,far:16});
-key.shadow.camera.updateProjectionMatrix();key.shadow.mapSize.set(1536,1536);
+key.shadow.camera.updateProjectionMatrix();const shadowSize=canvas.clientWidth<=700?768:1280;key.shadow.mapSize.set(shadowSize,shadowSize);
 key.shadow.bias=-.00034;key.shadow.normalBias=.004;
 scene.add(key);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
 const skyLight=new T.DirectionalLight(0xe2cda7,1.7);skyLight.position.set(3,1,-3);scene.add(skyLight);
@@ -420,7 +420,7 @@ function label(){button.textContent=paused?'▶':'Ⅱ';button.setAttribute('aria
 button.onclick=()=>{paused=!paused;label()};
 new IntersectionObserver(([entry])=>visible=entry.isIntersecting).observe(canvas);
 window.addEventListener('resize',()=>{resize();draw()});
-canvas.addEventListener('webglcontextlost',()=>{paused=true;canvas.style.backgroundImage='url(foundry.webp)';button.hidden=true});
+canvas.addEventListener('webglcontextlost',()=>{paused=true;canvas.style.backgroundImage='url(fast/sky.webp)';button.hidden=true});
 label();draw();canvas.style.backgroundImage="none";button.hidden=false;requestAnimationFrame(loop);
 })();
 

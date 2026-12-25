@@ -28,7 +28,11 @@
  function openImage(item){
    const dialog=document.querySelector('#paper');
    const img=dialog.querySelector('img');
+   img.loading='eager';
    img.src=item.image.src;img.alt=item.image.alt;dialog.showModal();
+   const full=new Image();
+   full.onload=()=>{if(dialog.open&&img.src===item.image.src)img.src=full.src};
+   full.src=item.image.dataset.full||item.image.src;
  }
  for(const name of new Set(['全部',...records.map(r=>r.category)])){
    const b=button($('.filters'),name,()=>{
@@ -159,9 +163,9 @@
    if(!entries[0].isIntersecting)return;
    near.disconnect();
    for(const layer of deck.querySelectorAll('.macro')){
-     layer.style.backgroundImage='url("assets/certificates/'+layer.dataset.art+'.png")';
+     layer.style.backgroundImage='url("fast/bg-'+layer.dataset.art+'.webp")';
    }
- },{rootMargin:'500px'});
+ },{rootMargin:'900px'});
  near.observe(deck);
  initRails();
  build();
